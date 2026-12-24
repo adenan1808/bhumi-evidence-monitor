@@ -1,0 +1,132 @@
+name: Daily BHUMI Evidence Capture
+
+on:
+  schedule:
+    # Jalan otomatis setiap hari pukul 01:00 UTC = 08:00 WIB
+    - cron: '0 1 * * *'
+  workflow_dispatch:
+    inputs:
+      target_url:
+        description: 'URL BHUMI yang dipantau (opsional, default pakai shortlink bawaan)'
+        required: false
+        default: 'https://bhumi.atrbpn.go.id/shortlink?id=ad6z9f2'
+
+permissions:
+  contents: write
+
+jobs:
+  capture-evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Install official DigiCert Global G2 intermediate CA (strict TLS)
+        run: |
+          # Server bhumi.atrbpn.go.id tidak mengirim intermediate CA DigiCert secara lengkap.
+          # Memasang intermediate CA resmi dari DigiCert menjaga verifikasi HTTPS tetap KETAT (tanpa ignoreHTTPSErrors).
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libnss3-tools openssl curl ca-certificates
+          curl -fsSL http://cacerts.digicert.com/DigiCertGlobalG2TLSRSASHA2562020CA1-1.crt -o /tmp/digicert_g2_ca1.der
+          openssl x509 -inform DER -in /tmp/digicert_g2_ca1.der -out /tmp/digicert_g2_ca1.crt
+          sudo cp /tmp/digicert_g2_ca1.crt /usr/local/share/ca-certificates/digicert_global_g2_tls_rsa_sha256_2020_ca1.crt
+          sudo update-ca-certificates
+          mkdir -p "$HOME/.pki/nssdb"
+          certutil -N -d "sql:$HOME/.pki/nssdb" --empty-password 2>/dev/null || true
+          certutil -A -d "sql:$HOME/.pki/nssdb" -n "DigiCert Global G2 TLS RSA SHA256 2020 CA1" -t "C,," -i /tmp/digicert_g2_ca1.crt
+          echo "Verifikasi rantai TLS bhumi.atrbpn.go.id:"
+          openssl s_client -connect bhumi.atrbpn.go.id:443 -servername bhumi.atrbpn.go.id </dev/null 2>/dev/null | grep "Verify return code" || true
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Capture BHUMI evidence
+        env:
+          TARGET_URL: ${{ github.event.inputs.target_url || 'https://bhumi.atrbpn.go.id/shortlink?id=ad6z9f2' }}
+          OUTPUT_DIR: ${{ github.workspace }}/evidence
+          IGNORE_HTTPS_ERRORS: '0'
+          WAIT_AFTER_APPLY_MS: '10000'
+          WAIT_AFTER_ANALISIS_MS: '12000'
+        run: node scripts/capture.mjs
+
+      - name: Cryptographic Timestamp (RFC 3161 via FreeTSA.org)
+        id: timestamp
+        run: |
+          RUN_DIR="$(cat evidence/latest_run_dir.txt)"
+          echo "run_dir=$RUN_DIR" >> "$GITHUB_OUTPUT"
+          RUN_NAME="$(basename "$RUN_DIR")"
+          echo "run_name=$RUN_NAME" >> "$GITHUB_OUTPUT"
+
+          cd "$RUN_DIR"
+          openssl ts -query -data SHA256SUMS.txt -no_nonce -sha256 -cert -out SHA256SUMS.tsq
+
+          if curl -fsS -H "Content-Type: application/timestamp-query" \
+            --data-binary '@SHA256SUMS.tsq' \
+            https://freetsa.org/tsr -o SHA256SUMS.tsr; then
+            curl -fsSL https://freetsa.org/files/cacert.pem -o freetsa_cacert.pem
+            curl -fsSL https://freetsa.org/files/tsa.crt -o freetsa_tsa.crt
+            echo "=== Detail Token Timestamp RFC 3161 ==="
+            openssl ts -reply -in SHA256SUMS.tsr -text | head -n 30
+            echo "=== Verifikasi Token Timestamp ==="
+            openssl ts -verify -in SHA256SUMS.tsr -queryfile SHA256SUMS.tsq -CAfile freetsa_cacert.pem -untrusted freetsa_tsa.crt
+            echo "tsa_status=VERIFIED" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Gagal menghubungi FreeTSA.org, paket SHA-256 tetap tersimpan."
+            echo "tsa_status=UNAVAILABLE" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Archive evidence permanently in Git repository
+        run: |
+          RUN_DIR="${{ steps.timestamp.outputs.run_dir }}"
+          RUN_NAME="${{ steps.timestamp.outputs.run_name }}"
+          DATE_FOLDER="${RUN_NAME:0:10}"
+          DEST="archive/${DATE_FOLDER}/${RUN_NAME}"
+
+          mkdir -p "$DEST"
+          cp -r "$RUN_DIR"/* "$DEST/"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$DEST"
+          git commit -m "evidence: BHUMI snapshot ${RUN_NAME} (TSA: ${{ steps.timestamp.outputs.tsa_status }})"
+          git push
+
+      - name: Upload evidence artifact (90 days)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bhumi-evidence-${{ github.run_id }}
+          path: evidence/
+          retention-days: 90
+
+      - name: Write run summary
+        if: always()
+        run: |
+          echo "## Bukti Harian BHUMI ATR/BPN" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Run ID:** \`${{ github.run_id }}\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Status FreeTSA (RFC 3161):** \`${{ steps.timestamp.outputs.tsa_status || 'N/A' }}\`" >> "$GITHUB_STEP_SUMMARY"
+          RUN_DIR="${{ steps.timestamp.outputs.run_dir }}"
+          if [ -f "$RUN_DIR/analisis_text.txt" ]; then
+            echo "" >> "$GITHUB_STEP_SUMMARY"
+            echo "### Hasil Ekstraksi Teks" >> "$GITHUB_STEP_SUMMARY"
+            echo '```text' >> "$GITHUB_STEP_SUMMARY"
+            cat "$RUN_DIR/analisis_text.txt" >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ -f "$RUN_DIR/SHA256SUMS.txt" ]; then
+            echo "" >> "$GITHUB_STEP_SUMMARY"
+            echo "### SHA-256 Checksums" >> "$GITHUB_STEP_SUMMARY"
+            echo '```text' >> "$GITHUB_STEP_SUMMARY"
+            cat "$RUN_DIR/SHA256SUMS.txt" >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          fi

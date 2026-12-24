@@ -1,0 +1,13 @@
+{
+  "name": "bhumi-evidence-monitor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Independent daily evidence capture for BHUMI ATR/BPN using Playwright, GitHub Actions, SHA-256, and RFC 3161 cryptographic timestamping.",
+  "scripts": {
+    "capture": "node scripts/capture.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.59.1"
+  }
+}
