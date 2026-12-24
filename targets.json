@@ -5,5 +5,39 @@
     "type": "bhumi",
     "url": "https://bhumi.atrbpn.go.id/shortlink?id=ad6z9f2",
     "enabled": true
+  },
+  {
+    "id": "bidang-p580075",
+    "label": "Bidang Tanah p580075",
+    "type": "bhumi",
+    "url": "https://bhumi.atrbpn.go.id/shortlink?id=p580075",
+    "enabled": true
+  },
+  {
+    "id": "sp1-depok",
+    "label": "SP1 Verifikasi Surat Depok",
+    "type": "generic",
+    "url": "https://temankerja.depok.go.id/verifikasi_surat/id/ODJKNZVHY",
+    "enabled": true,
+    "fullPage": true,
+    "waitMs": 4000
+  },
+  {
+    "id": "sp2-depok",
+    "label": "SP2 Verifikasi Surat Depok",
+    "type": "generic",
+    "url": "https://temankerja.depok.go.id/verifikasi_surat/id/N2I1YTDKY",
+    "enabled": true,
+    "fullPage": true,
+    "waitMs": 4000
+  },
+  {
+    "id": "sp3-depok",
+    "label": "SP3 Verifikasi Surat Depok",
+    "type": "generic",
+    "url": "https://temankerja.depok.go.id/verifikasi_surat/id/YJQXMTQ5M",
+    "enabled": true,
+    "fullPage": true,
+    "waitMs": 4000
   }
 ]
