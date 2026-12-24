@@ -1,0 +1,128 @@
+{
+  "schemaVersion": "2.1",
+  "dateWib": "2026-12-24",
+  "id": "bidang-p580075",
+  "label": "Bidang Tanah p580075",
+  "type": "bhumi",
+  "targetUrl": "https://bhumi.atrbpn.go.id/shortlink?id=p580075",
+  "finalUrl": "https://bhumi.atrbpn.go.id/peta?bbox=106.85848495821352%2C-6.368284719609079%2C106.86091772178952%2C-6.365709687174856&height=966&width=907&x=427&y=457&latitude=-6.366927897709772&longitude=106.85963026146374&recenter=1",
+  "status": "success",
+  "startedUtc": "2026-12-24T08:15:18.973Z",
+  "startedWib": "2026-12-24 15:15:18 WIB",
+  "finishedUtc": "2026-12-24T08:16:28.652Z",
+  "finishedWib": "2026-12-24 15:16:28 WIB",
+  "steps": [
+    {
+      "step": "open_url",
+      "atUtc": "2026-12-24T08:15:25.377Z",
+      "detail": "https://bhumi.atrbpn.go.id/peta?bbox=106.85848495821352%2C-6.368284719609079%2C106.86091772178952%2C-6.365709687174856&height=966&width=907&x=427&y=457&latitude=-6.366927897709772&longitude=106.85963026146374&recenter=1"
+    },
+    {
+      "step": "click_saya_setuju",
+      "atUtc": "2026-12-24T08:15:26.429Z",
+      "detail": ""
+    },
+    {
+      "step": "click_lewati",
+      "atUtc": "2026-12-24T08:15:26.482Z",
+      "detail": ""
+    },
+    {
+      "step": "screenshot_01_peta_awal",
+      "atUtc": "2026-12-24T08:15:28.580Z",
+      "detail": ""
+    },
+    {
+      "step": "click_layers",
+      "atUtc": "2026-12-24T08:15:29.517Z",
+      "detail": ""
+    },
+    {
+      "step": "open_rencana_tata_ruang",
+      "atUtc": "2026-12-24T08:15:29.591Z",
+      "detail": ""
+    },
+    {
+      "step": "add_rtrw_kab_kota",
+      "atUtc": "2026-12-24T08:15:29.945Z",
+      "detail": ""
+    },
+    {
+      "step": "add_rtrw_provinsi",
+      "atUtc": "2026-12-24T08:15:30.066Z",
+      "detail": ""
+    },
+    {
+      "step": "screenshot_02_katalog_rtrw_dipilih",
+      "atUtc": "2026-12-24T08:15:30.354Z",
+      "detail": ""
+    },
+    {
+      "step": "click_terapkan_pada_peta",
+      "atUtc": "2026-12-24T08:15:30.483Z",
+      "detail": ""
+    },
+    {
+      "step": "close_catalog_modal",
+      "atUtc": "2026-12-24T08:15:36.389Z",
+      "detail": ""
+    },
+    {
+      "step": "screenshot_03_peta_rtrw_tombol_analisis",
+      "atUtc": "2026-12-24T08:16:01.469Z",
+      "detail": ""
+    },
+    {
+      "step": "click_analisis_bidang",
+      "atUtc": "2026-12-24T08:16:01.512Z",
+      "detail": ""
+    },
+    {
+      "step": "screenshot_04_analisis_bidang",
+      "atUtc": "2026-12-24T08:16:28.652Z",
+      "detail": ""
+    }
+  ],
+  "summaryText": "Masuk\nMeja Kerja\n-6.366928, 106.859630\nBidang Tanah\n\nTIPE HAK\n\n: Kosong\n\nLUAS (M2)\n\n: 47\n\nNIB\n\n:\n\nAKURASI\n\n: 0.38\n\nAnalisis Bidang\nGoogle Maps\nUlasan\nFavorit\n1 dari 2\n10 m\n\nLayers\n\nProfil Informasi Bidang Tanah\nKosong\n47 m²\nRTRW KAB/KOTA (RENCANA TATA RUANG WILAYAH KABUPATEN/KOTA)\nTidak Ditemukan\n\nTidak ada data tumpang tindih untuk layer ini pada koordinat bidang tanah yang dipilih.\n\nRTRW PROVINSI (RENCANA TATA RUANG WILAYAH PROVINSI)\nTidak Ditemukan\n\nTidak ada data tumpang tindih untuk layer ini pada koordinat bidang tanah yang dipilih.\n\nTutup",
+  "github": {
+    "repository": "adenan1808/bhumi-evidence-monitor",
+    "runId": "51543267578",
+    "runAttempt": "1",
+    "sha": "7c68cc7f964f47b338819fbfe1e3b7d55c61dce8",
+    "workflow": "Daily Web Evidence Capture",
+    "runUrl": "https://github.com/adenan1808/bhumi-evidence-monitor/actions/runs/51543267578"
+  },
+  "ignoreHttpsErrors": false,
+  "files": [
+    {
+      "name": "01_peta_awal.png",
+      "bytes": 257356,
+      "sha256": "bcec271963fe9340103cbb37f3e313bd6ef3ecfc094937e784b3e016a36e5d5c"
+    },
+    {
+      "name": "02_katalog_rtrw_dipilih.png",
+      "bytes": 251003,
+      "sha256": "ead3bec57da446ee473b76cf4b85be9fa4c723fb9aec40b2177f1c36b20af8ba"
+    },
+    {
+      "name": "03_peta_rtrw_tombol_analisis.png",
+      "bytes": 254402,
+      "sha256": "c439f532366db08f4fe348927396ddc219192421a6eb017cc29079fe997a9afa"
+    },
+    {
+      "name": "04_analisis_bidang.png",
+      "bytes": 213930,
+      "sha256": "46fecdb3f2c70163c4851873ff5973a1e3fe154b43ab1c04af9d2c2be1b13fb4"
+    },
+    {
+      "name": "analisis_text.txt",
+      "bytes": 1168,
+      "sha256": "baef3ccf1b3ccdf17431c909510c83d511d112bdd97710767d38bcd7ed15e0ed"
+    },
+    {
+      "name": "api_responses.json",
+      "bytes": 38782,
+      "sha256": "fd2bba3693444fa5221304bc204a1ceab8e869b38d030c5942e6050987cfb78a"
+    }
+  ]
+}
