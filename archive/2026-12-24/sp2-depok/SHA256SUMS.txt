@@ -1,3 +1,0 @@
-4637df1ad78c0d542430ed0f297c782206919770f3f27b078e98a86cf4f7f7fc  page_text.txt
-f22f7fc6541fdc2ccba302b7f48ada482f00ff63a3966ee8dbcd4c4a813be9d5  screenshot.png
-1e6f0878e0ecc9ba5a334e6bb5ef97f2e8124ab8f1cae5e70c4d60f05826e78d  manifest.json
