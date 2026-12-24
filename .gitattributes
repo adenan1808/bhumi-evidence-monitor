@@ -1,0 +1,3 @@
+# Jaga semua byte bukti di archive/ dan sertifikat di certs/ agar TIDAK PERNAH diubah line-ending (LF/CRLF) oleh Git di Windows/Mac/Linux.
+archive/** -text
+certs/** -text
