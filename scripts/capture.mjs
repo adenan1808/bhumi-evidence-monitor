@@ -138,14 +138,21 @@ async function main() {
     await setujuBtn.click();
     logStep('click_saya_setuju');
 
-    // 2. Klik "Lewati" pada modal "Selamat datang di Bhumi!"
+    // 2. Tunggu & klik "Lewati" pada modal "Selamat datang di Bhumi!"
+    // Penting: pakai waitFor() (bukan isVisible()) karena isVisible() langsung mengembalikan hasil tanpa menunggu.
     const lewatiBtn = page.getByRole('button', { name: 'Lewati', exact: true });
-    if (await lewatiBtn.isVisible({ timeout: 10000 }).catch(() => false)) {
+    try {
+      await lewatiBtn.waitFor({ state: 'visible', timeout: 20000 });
       await lewatiBtn.click();
+      await lewatiBtn.waitFor({ state: 'hidden', timeout: 10000 }).catch(() => {});
       logStep('click_lewati');
-    } else {
+    } catch {
       logStep('skip_lewati_not_shown');
     }
+
+    // Pastikan backdrop modal (jika masih ada) sudah hilang sebelum klik Layers
+    const modalBackdrop = page.locator('div.fixed.inset-0.bg-black\\/30, div.fixed.inset-0.bg-black\\/50').first();
+    await modalBackdrop.waitFor({ state: 'hidden', timeout: 15000 }).catch(() => {});
 
     // Simpan screenshot kondisi awal peta sebelum tambah layer RTRW
     await page.waitForTimeout(1500);
@@ -153,7 +160,12 @@ async function main() {
     await page.screenshot({ path: beforeLayersPath, fullPage: false });
     logStep('screenshot_01_peta_awal');
 
-    // 3. Klik tombol "Layers"
+    // 3. Klik tombol "Layers" (jika modal Lewati telat muncul, tangani lagi sekali)
+    if (await lewatiBtn.isVisible().catch(() => false)) {
+      await lewatiBtn.click();
+      await modalBackdrop.waitFor({ state: 'hidden', timeout: 10000 }).catch(() => {});
+      logStep('click_lewati_late');
+    }
     const layersBtn = page.getByRole('button', { name: /Layers/i }).first();
     await layersBtn.waitFor({ state: 'visible', timeout: 15000 });
     await layersBtn.click();
