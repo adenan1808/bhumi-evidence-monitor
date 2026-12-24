@@ -1,4 +1,4 @@
-name: Daily BHUMI Evidence Capture
+name: Daily Web Evidence Capture
 
 on:
   schedule:
@@ -7,9 +7,17 @@ on:
   workflow_dispatch:
     inputs:
       target_url:
-        description: 'URL BHUMI yang dipantau (opsional, default pakai shortlink bawaan)'
+        description: 'Opsional: URL tunggal untuk uji manual (kosongkan untuk menjalankan semua target di targets.json)'
         required: false
-        default: 'https://bhumi.atrbpn.go.id/shortlink?id=ad6z9f2'
+        default: ''
+      target_type:
+        description: 'Tipe URL manual (bhumi atau generic)'
+        required: false
+        default: 'bhumi'
+        type: choice
+        options:
+          - bhumi
+          - generic
 
 permissions:
   contents: write
@@ -17,7 +25,7 @@ permissions:
 jobs:
   capture-evidence:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
 
     steps:
       - name: Checkout repository
@@ -50,9 +58,10 @@ jobs:
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
 
-      - name: Capture BHUMI evidence
+      - name: Capture daily evidence (targets.json)
         env:
-          TARGET_URL: ${{ github.event.inputs.target_url || 'https://bhumi.atrbpn.go.id/shortlink?id=ad6z9f2' }}
+          TARGET_URL: ${{ github.event.inputs.target_url }}
+          TARGET_TYPE: ${{ github.event.inputs.target_type || 'bhumi' }}
           OUTPUT_DIR: ${{ github.workspace }}/evidence
           IGNORE_HTTPS_ERRORS: '0'
           WAIT_AFTER_APPLY_MS: '10000'
@@ -63,9 +72,11 @@ jobs:
         id: timestamp
         run: |
           RUN_DIR="$(cat evidence/latest_run_dir.txt)"
+          DATE_STAMP="$(cat evidence/latest_date.txt)"
+          TIME_STAMP="$(cat evidence/latest_time.txt)"
           echo "run_dir=$RUN_DIR" >> "$GITHUB_OUTPUT"
-          RUN_NAME="$(basename "$RUN_DIR")"
-          echo "run_name=$RUN_NAME" >> "$GITHUB_OUTPUT"
+          echo "date_stamp=$DATE_STAMP" >> "$GITHUB_OUTPUT"
+          echo "time_stamp=$TIME_STAMP" >> "$GITHUB_OUTPUT"
 
           cd "$RUN_DIR"
           openssl ts -query -data SHA256SUMS.txt -no_nonce -sha256 -cert -out SHA256SUMS.tsq
@@ -85,12 +96,20 @@ jobs:
             echo "tsa_status=UNAVAILABLE" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Archive evidence permanently in Git repository
+      - name: Archive evidence permanently (1 folder per day)
+        id: archive
         run: |
           RUN_DIR="${{ steps.timestamp.outputs.run_dir }}"
-          RUN_NAME="${{ steps.timestamp.outputs.run_name }}"
-          DATE_FOLDER="${RUN_NAME:0:10}"
-          DEST="archive/${DATE_FOLDER}/${RUN_NAME}"
+          DATE_STAMP="${{ steps.timestamp.outputs.date_stamp }}"
+          TIME_STAMP="${{ steps.timestamp.outputs.time_stamp }}"
+
+          # 1 folder per hari: archive/YYYY-MM-DD
+          # Jika di hari yang sama sudah ada arsip sebelumnya, gunakan suffix jam agar bukti lama TIDAK pernah tertimpa.
+          DEST="archive/${DATE_STAMP}"
+          if [ -d "$DEST" ]; then
+            DEST="archive/${DATE_STAMP}_${TIME_STAMP}"
+          fi
+          echo "dest=$DEST" >> "$GITHUB_OUTPUT"
 
           mkdir -p "$DEST"
           cp -r "$RUN_DIR"/* "$DEST/"
@@ -98,31 +117,41 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "$DEST"
-          git commit -m "evidence: BHUMI snapshot ${RUN_NAME} (TSA: ${{ steps.timestamp.outputs.tsa_status }})"
+          git commit -m "evidence: daily snapshot ${DEST#archive/} (TSA: ${{ steps.timestamp.outputs.tsa_status }})"
           git push
 
       - name: Upload evidence artifact (90 days)
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: bhumi-evidence-${{ github.run_id }}
+          name: web-evidence-${{ steps.timestamp.outputs.date_stamp || github.run_id }}-${{ github.run_id }}
           path: evidence/
           retention-days: 90
 
       - name: Write run summary
         if: always()
         run: |
-          echo "## Bukti Harian BHUMI ATR/BPN" >> "$GITHUB_STEP_SUMMARY"
+          echo "## Bukti Harian Web Monitor" >> "$GITHUB_STEP_SUMMARY"
           echo "- **Run ID:** \`${{ github.run_id }}\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Folder Arsip:** \`${{ steps.archive.outputs.dest || 'N/A' }}\`" >> "$GITHUB_STEP_SUMMARY"
           echo "- **Status FreeTSA (RFC 3161):** \`${{ steps.timestamp.outputs.tsa_status || 'N/A' }}\`" >> "$GITHUB_STEP_SUMMARY"
+
           RUN_DIR="${{ steps.timestamp.outputs.run_dir }}"
-          if [ -f "$RUN_DIR/analisis_text.txt" ]; then
+          if [ -f "$RUN_DIR/manifest.json" ]; then
             echo "" >> "$GITHUB_STEP_SUMMARY"
-            echo "### Hasil Ekstraksi Teks" >> "$GITHUB_STEP_SUMMARY"
-            echo '```text' >> "$GITHUB_STEP_SUMMARY"
-            cat "$RUN_DIR/analisis_text.txt" >> "$GITHUB_STEP_SUMMARY"
-            echo '```' >> "$GITHUB_STEP_SUMMARY"
+            echo "### Status Target" >> "$GITHUB_STEP_SUMMARY"
+            node -e "
+              const fs = require('fs');
+              const m = JSON.parse(fs.readFileSync('$RUN_DIR/manifest.json', 'utf8'));
+              console.log('| ID | Tipe | Status | URL |');
+              console.log('| --- | --- | --- | --- |');
+              for (const t of m.targets) {
+                const icon = t.status === 'success' ? '✅' : '❌';
+                console.log('| \`' + t.id + '\` | ' + t.type + ' | ' + icon + ' ' + t.status + ' | ' + t.targetUrl + ' |');
+              }
+            " >> "$GITHUB_STEP_SUMMARY"
           fi
+
           if [ -f "$RUN_DIR/SHA256SUMS.txt" ]; then
             echo "" >> "$GITHUB_STEP_SUMMARY"
             echo "### SHA-256 Checksums" >> "$GITHUB_STEP_SUMMARY"
