@@ -25,16 +25,18 @@ Mulai versi ini, bukti harian disimpan rapi **1 folder per tanggal** (`archive/Y
       freetsa_cacert.pem
       freetsa_tsa.crt
   ```
-- **Jika memantau lebih dari 1 URL**:
+- **Jika memantau lebih dari 1 URL** (setiap subfolder target **100% mandiri** — punya `manifest.json`, `SHA256SUMS.txt`, dan stempel waktu FreeTSA `SHA256SUMS.tsr` sendiri!):
   ```text
   archive/
     2026-12-25/
-      bidang-ad6z9f2/        (semua file bukti target 1)
-      bidang-kedua/          (semua file bukti target 2)
-      web-lain/              (screenshot + teks untuk web biasa)
-      manifest.json          (gabungan semua target hari itu)
-      SHA256SUMS.txt         (checksum seluruh file hari itu)
-      SHA256SUMS.tsr         (1 stempel waktu RFC 3161 untuk semuanya)
+      bidang-ad6z9f2/        (screenshot + manifest.json + SHA256SUMS.txt + SHA256SUMS.tsr mandiri)
+      bidang-p580075/        (screenshot + manifest.json + SHA256SUMS.txt + SHA256SUMS.tsr mandiri)
+      sp1-depok/             (screenshot + manifest.json + SHA256SUMS.txt + SHA256SUMS.tsr mandiri)
+      sp2-depok/             (screenshot + manifest.json + SHA256SUMS.txt + SHA256SUMS.tsr mandiri)
+      sp3-depok/             (screenshot + manifest.json + SHA256SUMS.txt + SHA256SUMS.tsr mandiri)
+      manifest.json          (indeks gabungan semua target hari itu)
+      SHA256SUMS.txt         (checksum gabungan harian)
+      SHA256SUMS.tsr         (stempel waktu gabungan harian)
   ```
 - Jika Anda menjalankan uji coba **lebih dari 1 kali di tanggal yang sama**, folder baru otomatis diberi akhiran jam (`archive/2026-12-25_14-30/`) agar **bukti sebelumnya tidak pernah tertimpa**.
 

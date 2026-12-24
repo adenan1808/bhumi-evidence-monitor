@@ -68,7 +68,7 @@ jobs:
           WAIT_AFTER_ANALISIS_MS: '12000'
         run: node scripts/capture.mjs
 
-      - name: Cryptographic Timestamp (RFC 3161 via FreeTSA.org)
+      - name: Cryptographic Timestamp (RFC 3161 via FreeTSA.org — per folder & daily index)
         id: timestamp
         run: |
           RUN_DIR="$(cat evidence/latest_run_dir.txt)"
@@ -78,21 +78,64 @@ jobs:
           echo "date_stamp=$DATE_STAMP" >> "$GITHUB_OUTPUT"
           echo "time_stamp=$TIME_STAMP" >> "$GITHUB_OUTPUT"
 
-          cd "$RUN_DIR"
-          openssl ts -query -data SHA256SUMS.txt -no_nonce -sha256 -cert -out SHA256SUMS.tsq
+          # Unduh sertifikat publik FreeTSA sekali lalu pakai untuk verifikasi tiap folder
+          CA_TMP="/tmp/freetsa_cacert.pem"
+          TSA_TMP="/tmp/freetsa_tsa.crt"
+          HAS_CERTS=0
+          if curl -fsSL https://freetsa.org/files/cacert.pem -o "$CA_TMP" && \
+             curl -fsSL https://freetsa.org/files/tsa.crt -o "$TSA_TMP"; then
+            HAS_CERTS=1
+          fi
 
-          if curl -fsS -H "Content-Type: application/timestamp-query" \
-            --data-binary '@SHA256SUMS.tsq' \
-            https://freetsa.org/tsr -o SHA256SUMS.tsr; then
-            curl -fsSL https://freetsa.org/files/cacert.pem -o freetsa_cacert.pem
-            curl -fsSL https://freetsa.org/files/tsa.crt -o freetsa_tsa.crt
-            echo "=== Detail Token Timestamp RFC 3161 ==="
-            openssl ts -reply -in SHA256SUMS.tsr -text | head -n 30
-            echo "=== Verifikasi Token Timestamp ==="
-            openssl ts -verify -in SHA256SUMS.tsr -queryfile SHA256SUMS.tsq -CAfile freetsa_cacert.pem -untrusted freetsa_tsa.crt
-            echo "tsa_status=VERIFIED" >> "$GITHUB_OUTPUT"
+          stamp_folder() {
+            local DIR="$1"
+            local LABEL="$2"
+            if [ ! -f "$DIR/SHA256SUMS.txt" ]; then
+              return 0
+            fi
+            (
+              cd "$DIR"
+              openssl ts -query -data SHA256SUMS.txt -no_nonce -sha256 -cert -out SHA256SUMS.tsq
+              if curl -fsS -H "Content-Type: application/timestamp-query" \
+                --data-binary '@SHA256SUMS.tsq' \
+                https://freetsa.org/tsr -o SHA256SUMS.tsr; then
+                if [ "$HAS_CERTS" -eq 1 ]; then
+                  cp "$CA_TMP" freetsa_cacert.pem
+                  cp "$TSA_TMP" freetsa_tsa.crt
+                  openssl ts -verify -in SHA256SUMS.tsr -queryfile SHA256SUMS.tsq -CAfile freetsa_cacert.pem -untrusted freetsa_tsa.crt
+                  echo "[VERIFIED] FreeTSA RFC 3161 untuk: $LABEL"
+                fi
+              else
+                echo "::warning::Gagal menghubungi FreeTSA.org untuk $LABEL, file SHA-256 tetap tersimpan."
+                return 1
+              fi
+            )
+          }
+
+          VERIFIED_COUNT=0
+          TOTAL_FOLDERS=0
+
+          # 1. Stempel waktu mandiri untuk SETIAP subfolder target (jika multi-target)
+          for SUB in "$RUN_DIR"/*/; do
+            [ -d "$SUB" ] || continue
+            [ -f "$SUB/SHA256SUMS.txt" ] || continue
+            TOTAL_FOLDERS=$((TOTAL_FOLDERS + 1))
+            if stamp_folder "$SUB" "$(basename "$SUB")"; then
+              VERIFIED_COUNT=$((VERIFIED_COUNT + 1))
+            fi
+          done
+
+          # 2. Stempel waktu gabungan harian di root folder
+          TOTAL_FOLDERS=$((TOTAL_FOLDERS + 1))
+          if stamp_folder "$RUN_DIR" "root-daily-index"; then
+            VERIFIED_COUNT=$((VERIFIED_COUNT + 1))
+          fi
+
+          if [ "$VERIFIED_COUNT" -eq "$TOTAL_FOLDERS" ] && [ "$HAS_CERTS" -eq 1 ]; then
+            echo "tsa_status=VERIFIED (${VERIFIED_COUNT}/${TOTAL_FOLDERS})" >> "$GITHUB_OUTPUT"
+          elif [ "$VERIFIED_COUNT" -gt 0 ]; then
+            echo "tsa_status=PARTIAL (${VERIFIED_COUNT}/${TOTAL_FOLDERS})" >> "$GITHUB_OUTPUT"
           else
-            echo "::warning::Gagal menghubungi FreeTSA.org, paket SHA-256 tetap tersimpan."
             echo "tsa_status=UNAVAILABLE" >> "$GITHUB_OUTPUT"
           fi
 

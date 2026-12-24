@@ -457,6 +457,39 @@ async function main() {
           ? await captureGenericTarget(browser, target, targetDir)
           : await captureBhumiTarget(browser, target, targetDir);
 
+      // Pada mode multi-target, buat manifest.json + SHA256SUMS.txt MANDIRI di dalam folder masing-masing target
+      if (!singleTargetMode) {
+        const targetFiles = listFilesRecursive(targetDir).map((f) => ({
+          name: f.rel,
+          bytes: f.bytes,
+          sha256: sha256File(f.full),
+        }));
+        const targetManifest = {
+          schemaVersion: '2.1',
+          dateWib: started.dateStamp,
+          ...result,
+          github: {
+            repository: process.env.GITHUB_REPOSITORY || null,
+            runId: process.env.GITHUB_RUN_ID || null,
+            runAttempt: process.env.GITHUB_RUN_ATTEMPT || null,
+            sha: process.env.GITHUB_SHA || null,
+            workflow: process.env.GITHUB_WORKFLOW || null,
+            runUrl:
+              process.env.GITHUB_SERVER_URL && process.env.GITHUB_REPOSITORY && process.env.GITHUB_RUN_ID
+                ? `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`
+                : null,
+          },
+          ignoreHttpsErrors: IGNORE_HTTPS_ERRORS,
+          files: targetFiles,
+        };
+        const targetManifestPath = path.join(targetDir, 'manifest.json');
+        fs.writeFileSync(targetManifestPath, JSON.stringify(targetManifest, null, 2), 'utf8');
+
+        const targetChecksums = targetFiles.map((f) => `${f.sha256}  ${f.name}`);
+        targetChecksums.push(`${sha256File(targetManifestPath)}  manifest.json`);
+        fs.writeFileSync(path.join(targetDir, 'SHA256SUMS.txt'), targetChecksums.join('\n') + '\n', 'utf8');
+      }
+
       results.push(result);
       console.log(`  [${result.status.toUpperCase()}] ${target.label}${result.error ? `: ${result.error}` : ''}`);
     }
