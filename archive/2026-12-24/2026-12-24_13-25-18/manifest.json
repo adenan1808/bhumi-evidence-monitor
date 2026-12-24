@@ -1,0 +1,122 @@
+{
+  "schemaVersion": "1.0",
+  "targetUrl": "https://bhumi.atrbpn.go.id/shortlink?id=ad6z9f2",
+  "finalUrl": "https://bhumi.atrbpn.go.id/peta?bbox=106.85842997292639%2C-6.368212746827609%2C106.86097270707268%2C-6.365781660305828&height=912&width=948&x=468&y=457&latitude=-6.366999870670114&longitude=106.8596852467461&recenter=1&recenter=1",
+  "startedUtc": "2026-12-24T06:25:18.862Z",
+  "startedWib": "2026-12-24 13:25:18 WIB",
+  "finishedUtc": "2026-12-24T06:26:29.694Z",
+  "finishedWib": "2026-12-24 13:26:29 WIB",
+  "github": {
+    "repository": "adenan1808/bhumi-evidence-monitor",
+    "runId": "51526291405",
+    "runAttempt": "1",
+    "sha": "20524bae5665228e50c456fabf481e5d9dd6f272",
+    "workflow": "Daily BHUMI Evidence Capture",
+    "runUrl": "https://github.com/adenan1808/bhumi-evidence-monitor/actions/runs/51526291405"
+  },
+  "ignoreHttpsErrors": false,
+  "steps": [
+    {
+      "step": "open_url",
+      "atUtc": "2026-12-24T06:25:25.643Z",
+      "detail": "https://bhumi.atrbpn.go.id/peta?bbox=106.85842997292639%2C-6.368212746827609%2C106.86097270707268%2C-6.365781660305828&height=912&width=948&x=468&y=457&latitude=-6.366999870670114&longitude=106.8596852467461&recenter=1&recenter=1"
+    },
+    {
+      "step": "click_saya_setuju",
+      "atUtc": "2026-12-24T06:25:26.464Z",
+      "detail": ""
+    },
+    {
+      "step": "click_lewati",
+      "atUtc": "2026-12-24T06:25:27.283Z",
+      "detail": ""
+    },
+    {
+      "step": "screenshot_01_peta_awal",
+      "atUtc": "2026-12-24T06:25:29.590Z",
+      "detail": ""
+    },
+    {
+      "step": "click_layers",
+      "atUtc": "2026-12-24T06:25:30.231Z",
+      "detail": ""
+    },
+    {
+      "step": "open_rencana_tata_ruang",
+      "atUtc": "2026-12-24T06:25:30.369Z",
+      "detail": ""
+    },
+    {
+      "step": "add_rtrw_kab_kota",
+      "atUtc": "2026-12-24T06:25:30.816Z",
+      "detail": ""
+    },
+    {
+      "step": "add_rtrw_provinsi",
+      "atUtc": "2026-12-24T06:25:30.952Z",
+      "detail": ""
+    },
+    {
+      "step": "screenshot_02_katalog_rtrw_dipilih",
+      "atUtc": "2026-12-24T06:25:31.285Z",
+      "detail": ""
+    },
+    {
+      "step": "click_terapkan_pada_peta",
+      "atUtc": "2026-12-24T06:25:31.415Z",
+      "detail": ""
+    },
+    {
+      "step": "close_catalog_modal",
+      "atUtc": "2026-12-24T06:25:37.356Z",
+      "detail": ""
+    },
+    {
+      "step": "screenshot_03_peta_rtrw_tombol_analisis",
+      "atUtc": "2026-12-24T06:26:02.450Z",
+      "detail": ""
+    },
+    {
+      "step": "click_analisis_bidang",
+      "atUtc": "2026-12-24T06:26:02.484Z",
+      "detail": ""
+    },
+    {
+      "step": "screenshot_04_analisis_bidang",
+      "atUtc": "2026-12-24T06:26:29.692Z",
+      "detail": ""
+    }
+  ],
+  "files": [
+    {
+      "name": "01_peta_awal.png",
+      "bytes": 253893,
+      "sha256": "fd73be95f8b3aa30afb2c284f47d5437e4c1d1029872e02378355eb729722918"
+    },
+    {
+      "name": "02_katalog_rtrw_dipilih.png",
+      "bytes": 290845,
+      "sha256": "999de8ffc8bf0eabad68e29e248192a17ad53bfaa6ed0247067ec414a785e1d3"
+    },
+    {
+      "name": "03_peta_rtrw_tombol_analisis.png",
+      "bytes": 249645,
+      "sha256": "89b3807e1cd7a7a84fee9a6e1b4093d63baf8034ae1056ed4ef72df763865126"
+    },
+    {
+      "name": "04_analisis_bidang.png",
+      "bytes": 209952,
+      "sha256": "fb906d76f7bb0c14024ce53f16d0cd9e20a4fb28fd8bb60c449d7cd0f3cd930e"
+    },
+    {
+      "name": "analisis_text.txt",
+      "bytes": 1120,
+      "sha256": "c76b6649a2e6bac10229a33101104c8d258e5263113e8637df54eb816ea054ad"
+    },
+    {
+      "name": "api_responses.json",
+      "bytes": 37336,
+      "sha256": "c83ce169b0ecae9cf2f15a2b794144a1a88a45a0e4175a6b57f18d136f544377"
+    }
+  ]
+}
