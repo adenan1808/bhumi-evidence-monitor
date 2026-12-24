@@ -68,7 +68,7 @@ jobs:
           WAIT_AFTER_ANALISIS_MS: '12000'
         run: node scripts/capture.mjs
 
-      - name: Cryptographic Timestamp (RFC 3161 via FreeTSA.org — per folder & daily index)
+      - name: Cryptographic Timestamp (RFC 3161 via FreeTSA.org — clean per folder)
         id: timestamp
         run: |
           RUN_DIR="$(cat evidence/latest_run_dir.txt)"
@@ -78,13 +78,13 @@ jobs:
           echo "date_stamp=$DATE_STAMP" >> "$GITHUB_OUTPUT"
           echo "time_stamp=$TIME_STAMP" >> "$GITHUB_OUTPUT"
 
-          # Unduh sertifikat publik FreeTSA sekali lalu pakai untuk verifikasi tiap folder
-          CA_TMP="/tmp/freetsa_cacert.pem"
-          TSA_TMP="/tmp/freetsa_tsa.crt"
-          HAS_CERTS=0
-          if curl -fsSL https://freetsa.org/files/cacert.pem -o "$CA_TMP" && \
-             curl -fsSL https://freetsa.org/files/tsa.crt -o "$TSA_TMP"; then
-            HAS_CERTS=1
+          # Pakai 1 salinan sertifikat FreeTSA terpusat di certs/ (tidak diduplikasi ke tiap folder harian)
+          CA_FILE="$GITHUB_WORKSPACE/certs/freetsa_cacert.pem"
+          TSA_FILE="$GITHUB_WORKSPACE/certs/freetsa_tsa.crt"
+          mkdir -p "$GITHUB_WORKSPACE/certs"
+          if [ ! -f "$CA_FILE" ] || [ ! -f "$TSA_FILE" ]; then
+            curl -fsSL https://freetsa.org/files/cacert.pem -o "$CA_FILE"
+            curl -fsSL https://freetsa.org/files/tsa.crt -o "$TSA_FILE"
           fi
 
           stamp_folder() {
@@ -95,17 +95,16 @@ jobs:
             fi
             (
               cd "$DIR"
-              openssl ts -query -data SHA256SUMS.txt -no_nonce -sha256 -cert -out SHA256SUMS.tsq
+              local TSQ_TMP="/tmp/tsq_$(echo "$LABEL" | tr -c 'a-zA-Z0-9_-' '_').tsq"
+              openssl ts -query -data SHA256SUMS.txt -no_nonce -sha256 -cert -out "$TSQ_TMP"
               if curl -fsS -H "Content-Type: application/timestamp-query" \
-                --data-binary '@SHA256SUMS.tsq' \
+                --data-binary "@$TSQ_TMP" \
                 https://freetsa.org/tsr -o SHA256SUMS.tsr; then
-                if [ "$HAS_CERTS" -eq 1 ]; then
-                  cp "$CA_TMP" freetsa_cacert.pem
-                  cp "$TSA_TMP" freetsa_tsa.crt
-                  openssl ts -verify -in SHA256SUMS.tsr -queryfile SHA256SUMS.tsq -CAfile freetsa_cacert.pem -untrusted freetsa_tsa.crt
-                  echo "[VERIFIED] FreeTSA RFC 3161 untuk: $LABEL"
-                fi
+                openssl ts -verify -data SHA256SUMS.txt -in SHA256SUMS.tsr -CAfile "$CA_FILE" -untrusted "$TSA_FILE"
+                rm -f "$TSQ_TMP"
+                echo "[VERIFIED] FreeTSA RFC 3161 untuk: $LABEL"
               else
+                rm -f "$TSQ_TMP"
                 echo "::warning::Gagal menghubungi FreeTSA.org untuk $LABEL, file SHA-256 tetap tersimpan."
                 return 1
               fi
@@ -115,7 +114,7 @@ jobs:
           VERIFIED_COUNT=0
           TOTAL_FOLDERS=0
 
-          # 1. Stempel waktu mandiri untuk SETIAP subfolder target (jika multi-target)
+          # 1. Mode multi-target: stempel waktu mandiri hanya di masing-masing subfolder target
           for SUB in "$RUN_DIR"/*/; do
             [ -d "$SUB" ] || continue
             [ -f "$SUB/SHA256SUMS.txt" ] || continue
@@ -125,13 +124,15 @@ jobs:
             fi
           done
 
-          # 2. Stempel waktu gabungan harian di root folder
-          TOTAL_FOLDERS=$((TOTAL_FOLDERS + 1))
-          if stamp_folder "$RUN_DIR" "root-daily-index"; then
-            VERIFIED_COUNT=$((VERIFIED_COUNT + 1))
+          # 2. Mode single-target (fallback jika hanya ada 1 URL dan SHA256SUMS.txt ada di root)
+          if [ "$TOTAL_FOLDERS" -eq 0 ] && [ -f "$RUN_DIR/SHA256SUMS.txt" ]; then
+            TOTAL_FOLDERS=1
+            if stamp_folder "$RUN_DIR" "single-target"; then
+              VERIFIED_COUNT=1
+            fi
           fi
 
-          if [ "$VERIFIED_COUNT" -eq "$TOTAL_FOLDERS" ] && [ "$HAS_CERTS" -eq 1 ]; then
+          if [ "$TOTAL_FOLDERS" -gt 0 ] && [ "$VERIFIED_COUNT" -eq "$TOTAL_FOLDERS" ]; then
             echo "tsa_status=VERIFIED (${VERIFIED_COUNT}/${TOTAL_FOLDERS})" >> "$GITHUB_OUTPUT"
           elif [ "$VERIFIED_COUNT" -gt 0 ]; then
             echo "tsa_status=PARTIAL (${VERIFIED_COUNT}/${TOTAL_FOLDERS})" >> "$GITHUB_OUTPUT"

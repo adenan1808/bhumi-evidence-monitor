@@ -25,18 +25,21 @@ Mulai versi ini, bukti harian disimpan rapi **1 folder per tanggal** (`archive/Y
       freetsa_cacert.pem
       freetsa_tsa.crt
   ```
-- **Jika memantau lebih dari 1 URL** (setiap subfolder target **100% mandiri** — punya `manifest.json`, `SHA256SUMS.txt`, dan stempel waktu FreeTSA `SHA256SUMS.tsr` sendiri!):
+- **Sertifikat publik FreeTSA** disimpan **1 kali saja** di folder [`certs/`](certs/) (tidak diulang di setiap folder harian).
+- **Jika memantau lebih dari 1 URL** (tiap folder target super bersih — hanya berisi bukti miliknya, `manifest.json`, `SHA256SUMS.txt`, dan token timestamp `SHA256SUMS.tsr`):
   ```text
+  certs/
+    freetsa_cacert.pem       (1× untuk seluruh arsip)
+    freetsa_tsa.crt          (1× untuk seluruh arsip)
+
   archive/
     2026-12-25/
-      bidang-ad6z9f2/        (screenshot + manifest.json + SHA256SUMS.txt + SHA256SUMS.tsr mandiri)
-      bidang-p580075/        (screenshot + manifest.json + SHA256SUMS.txt + SHA256SUMS.tsr mandiri)
-      sp1-depok/             (screenshot + manifest.json + SHA256SUMS.txt + SHA256SUMS.tsr mandiri)
-      sp2-depok/             (screenshot + manifest.json + SHA256SUMS.txt + SHA256SUMS.tsr mandiri)
-      sp3-depok/             (screenshot + manifest.json + SHA256SUMS.txt + SHA256SUMS.tsr mandiri)
-      manifest.json          (indeks gabungan semua target hari itu)
-      SHA256SUMS.txt         (checksum gabungan harian)
-      SHA256SUMS.tsr         (stempel waktu gabungan harian)
+      bidang-ad6z9f2/        (screenshot + teks + manifest.json + SHA256SUMS.txt + SHA256SUMS.tsr)
+      bidang-p580075/        (screenshot + teks + manifest.json + SHA256SUMS.txt + SHA256SUMS.tsr)
+      sp1-depok/             (screenshot + teks + manifest.json + SHA256SUMS.txt + SHA256SUMS.tsr)
+      sp2-depok/             (screenshot + teks + manifest.json + SHA256SUMS.txt + SHA256SUMS.tsr)
+      sp3-depok/             (screenshot + teks + manifest.json + SHA256SUMS.txt + SHA256SUMS.tsr)
+      manifest.json          (indeks ringkas 5 target hari itu)
   ```
 - Jika Anda menjalankan uji coba **lebih dari 1 kali di tanggal yang sama**, folder baru otomatis diberi akhiran jam (`archive/2026-12-25_14-30/`) agar **bukti sebelumnya tidak pernah tertimpa**.
 
@@ -100,11 +103,12 @@ Di komputer mana pun yang memiliki `openssl`:
 sha256sum -c SHA256SUMS.txt
 
 # 2. Verifikasi stempel waktu kriptografi RFC 3161 dari FreeTSA.org
+#    (jalankan dari dalam folder target, mis. archive/2026-12-25/sp1-depok/)
 openssl ts -verify \
+  -data SHA256SUMS.txt \
   -in SHA256SUMS.tsr \
-  -queryfile SHA256SUMS.tsq \
-  -CAfile freetsa_cacert.pem \
-  -untrusted freetsa_tsa.crt
+  -CAfile ../../../certs/freetsa_cacert.pem \
+  -untrusted ../../../certs/freetsa_tsa.crt
 
 # 3. Lihat tanggal & jam resmi di dalam token timestamp
 openssl ts -reply -in SHA256SUMS.tsr -text

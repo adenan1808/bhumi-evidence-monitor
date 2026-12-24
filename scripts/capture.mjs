@@ -535,9 +535,13 @@ async function main() {
   const manifestPath = path.join(dayDir, 'manifest.json');
   fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2), 'utf8');
 
-  const checksumLines = preManifestFiles.map((f) => `${f.sha256}  ${f.name}`);
-  checksumLines.push(`${sha256File(manifestPath)}  manifest.json`);
-  fs.writeFileSync(path.join(dayDir, 'SHA256SUMS.txt'), checksumLines.join('\n') + '\n', 'utf8');
+  // Pada mode 1 target, simpan SHA256SUMS.txt langsung di root harian.
+  // Pada mode multi-target, tiap folder target sudah memiliki SHA256SUMS.txt mandiri.
+  if (singleTargetMode) {
+    const checksumLines = preManifestFiles.map((f) => `${f.sha256}  ${f.name}`);
+    checksumLines.push(`${sha256File(manifestPath)}  manifest.json`);
+    fs.writeFileSync(path.join(dayDir, 'SHA256SUMS.txt'), checksumLines.join('\n') + '\n', 'utf8');
+  }
 
   fs.writeFileSync(path.join(OUTPUT_DIR, 'latest_run_dir.txt'), dayDir, 'utf8');
   fs.writeFileSync(path.join(OUTPUT_DIR, 'latest_date.txt'), started.dateStamp, 'utf8');
