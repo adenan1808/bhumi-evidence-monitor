@@ -445,6 +445,7 @@ async function main() {
 
   const browser = await chromium.launch(launchOptions);
   const results = [];
+  const MAX_ATTEMPTS = Number(process.env.TARGET_MAX_ATTEMPTS || 2);
 
   try {
     for (const target of targets) {
@@ -452,10 +453,25 @@ async function main() {
       const targetDir = singleTargetMode ? dayDir : path.join(dayDir, target.id);
       fs.mkdirSync(targetDir, { recursive: true });
 
-      const result =
-        target.type === 'generic'
-          ? await captureGenericTarget(browser, target, targetDir)
-          : await captureBhumiTarget(browser, target, targetDir);
+      let result = null;
+      for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+        if (attempt > 1) {
+          console.log(`  [RETRY] Percobaan ulang ke-${attempt}/${MAX_ATTEMPTS} untuk ${target.label}...`);
+          await new Promise((r) => setTimeout(r, 5000));
+        }
+        result =
+          target.type === 'generic'
+            ? await captureGenericTarget(browser, target, targetDir)
+            : await captureBhumiTarget(browser, target, targetDir);
+
+        result.attempts = attempt;
+        if (result.status === 'success') {
+          const errImg = path.join(targetDir, 'error_state.png');
+          if (fs.existsSync(errImg)) fs.unlinkSync(errImg);
+          break;
+        }
+        console.log(`  [WARN] Percobaan ${attempt} gagal untuk ${target.label}: ${result.error}`);
+      }
 
       // Pada mode multi-target, buat manifest.json + SHA256SUMS.txt MANDIRI di dalam folder masing-masing target
       if (!singleTargetMode) {
@@ -551,8 +567,11 @@ async function main() {
   console.log(`Sukses: ${successCount}/${targets.length}`);
   console.log(`Folder bukti harian: ${dayDir}`);
 
-  if (successCount === 0) {
-    process.exitCode = 1;
+  if (successCount < targets.length) {
+    console.log(`[WARN] Ada ${targets.length - successCount} target gagal hari ini.`);
+    if (process.env.FAIL_ON_PARTIAL === '1' || successCount === 0) {
+      process.exitCode = 1;
+    }
   }
 }
 

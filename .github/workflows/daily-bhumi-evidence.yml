@@ -21,30 +21,53 @@ on:
         options:
           - bhumi
           - generic
+      skip_if_exists:
+        description: 'Lewati jika arsip lengkap hari ini sudah ada (untuk pemicu otomatis eksternal)'
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
 
+# Mencegah 2 run berjalan bersamaan dan saling bertabrakan saat git push
+concurrency:
+  group: daily-web-evidence
+  cancel-in-progress: false
+
 jobs:
   capture-evidence:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Check if today's scheduled capture already exists
+      - name: Check if today's complete capture already exists
         id: check_today
         run: |
           TODAY_WIB="$(TZ=Asia/Jakarta date +%Y-%m-%d)"
           echo "today_wib=$TODAY_WIB" >> "$GITHUB_OUTPUT"
-          if [ "${{ github.event_name }}" = "schedule" ] && [ -d "archive/${TODAY_WIB}" ]; then
-            echo "Arsip hari ini (archive/${TODAY_WIB}) sudah ada — lewati jadwal cadangan."
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "skip=false" >> "$GITHUB_OUTPUT"
+          SHOULD_CHECK=false
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ github.event.inputs.skip_if_exists }}" = "true" ]; then
+            SHOULD_CHECK=true
           fi
+
+          if [ "$SHOULD_CHECK" = "true" ] && [ -f "archive/${TODAY_WIB}/manifest.json" ]; then
+            STATUS=$(node -e "
+              const fs = require('fs');
+              const m = JSON.parse(fs.readFileSync('archive/${TODAY_WIB}/manifest.json', 'utf8'));
+              console.log(m.succeededTargets === m.totalTargets && m.totalTargets > 0 ? 'COMPLETE' : 'PARTIAL');
+            ")
+            if [ "$STATUS" = "COMPLETE" ]; then
+              echo "Arsip hari ini (archive/${TODAY_WIB}) sudah LENGKAP — lewati jadwal cadangan."
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "Arsip hari ini masih PARTIAL — jalankan ulang sebagai fail-safe!"
+          fi
+          echo "skip=false" >> "$GITHUB_OUTPUT"
 
       - name: Setup Node.js
         if: steps.check_today.outputs.skip != 'true'
@@ -86,6 +109,7 @@ jobs:
           IGNORE_HTTPS_ERRORS: '0'
           WAIT_AFTER_APPLY_MS: '10000'
           WAIT_AFTER_ANALISIS_MS: '12000'
+          TARGET_MAX_ATTEMPTS: '2'
         run: node scripts/capture.mjs
 
       - name: Cryptographic Timestamp (RFC 3161 via FreeTSA.org — clean per folder)
@@ -104,8 +128,8 @@ jobs:
           TSA_FILE="$GITHUB_WORKSPACE/certs/freetsa_tsa.crt"
           mkdir -p "$GITHUB_WORKSPACE/certs"
           if [ ! -f "$CA_FILE" ] || [ ! -f "$TSA_FILE" ]; then
-            curl -fsSL https://freetsa.org/files/cacert.pem -o "$CA_FILE"
-            curl -fsSL https://freetsa.org/files/tsa.crt -o "$TSA_FILE"
+            curl -fsSL --retry 3 --retry-delay 5 --max-time 30 https://freetsa.org/files/cacert.pem -o "$CA_FILE"
+            curl -fsSL --retry 3 --retry-delay 5 --max-time 30 https://freetsa.org/files/tsa.crt -o "$TSA_FILE"
           fi
 
           stamp_folder() {
@@ -118,7 +142,8 @@ jobs:
               cd "$DIR"
               local TSQ_TMP="/tmp/tsq_$(echo "$LABEL" | tr -c 'a-zA-Z0-9_-' '_').tsq"
               openssl ts -query -data SHA256SUMS.txt -no_nonce -sha256 -cert -out "$TSQ_TMP"
-              if curl -fsS -H "Content-Type: application/timestamp-query" \
+              if curl -fsS --retry 3 --retry-delay 5 --max-time 30 \
+                -H "Content-Type: application/timestamp-query" \
                 --data-binary "@$TSQ_TMP" \
                 https://freetsa.org/tsr -o SHA256SUMS.tsr; then
                 openssl ts -verify -data SHA256SUMS.txt -in SHA256SUMS.tsr -CAfile "$CA_FILE" -untrusted "$TSA_FILE"
@@ -184,7 +209,17 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "$DEST"
           git commit -m "evidence: daily snapshot ${DEST#archive/} (TSA: ${{ steps.timestamp.outputs.tsa_status }})"
-          git push
+
+          # Push aman dengan retry otomatis jika ada perubahan bersamaan di main
+          for i in 1 2 3; do
+            if git push; then
+              break
+            fi
+            echo "Push gagal (percobaan $i/3), melakukan pull --rebase..."
+            sleep 5
+            git pull --rebase origin main
+            [ "$i" -eq 3 ] && exit 1
+          done
 
       - name: Upload evidence artifact (90 days)
         if: always() && steps.check_today.outputs.skip != 'true'
