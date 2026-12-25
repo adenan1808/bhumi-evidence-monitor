@@ -2,8 +2,11 @@ name: Daily Web Evidence Capture
 
 on:
   schedule:
-    # Jalan otomatis setiap hari pukul 01:00 UTC = 08:00 WIB
-    - cron: '0 1 * * *'
+    # Hindari menit :00 (jam sibuk GitHub Actions yang sering telat/dilewati).
+    # Pakai 3 jadwal cadangan di menit acak — step check_today memastikan tetap HANYA 1 capture/hari:
+    - cron: '23 1 * * *'   # Utama   : 08:23 WIB
+    - cron: '47 4 * * *'   # Cadangan: 11:47 WIB
+    - cron: '17 8 * * *'   # Cadangan: 15:17 WIB
   workflow_dispatch:
     inputs:
       target_url:
@@ -31,15 +34,30 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Check if today's scheduled capture already exists
+        id: check_today
+        run: |
+          TODAY_WIB="$(TZ=Asia/Jakarta date +%Y-%m-%d)"
+          echo "today_wib=$TODAY_WIB" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.event_name }}" = "schedule" ] && [ -d "archive/${TODAY_WIB}" ]; then
+            echo "Arsip hari ini (archive/${TODAY_WIB}) sudah ada — lewati jadwal cadangan."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Setup Node.js
+        if: steps.check_today.outputs.skip != 'true'
         uses: actions/setup-node@v4
         with:
           node-version: '22'
 
       - name: Install dependencies
+        if: steps.check_today.outputs.skip != 'true'
         run: npm install --no-audit --no-fund
 
       - name: Install official DigiCert Global G2 intermediate CA (strict TLS)
+        if: steps.check_today.outputs.skip != 'true'
         run: |
           # Server bhumi.atrbpn.go.id tidak mengirim intermediate CA DigiCert secara lengkap.
           # Memasang intermediate CA resmi dari DigiCert menjaga verifikasi HTTPS tetap KETAT (tanpa ignoreHTTPSErrors).
@@ -56,9 +74,11 @@ jobs:
           openssl s_client -connect bhumi.atrbpn.go.id:443 -servername bhumi.atrbpn.go.id </dev/null 2>/dev/null | grep "Verify return code" || true
 
       - name: Install Playwright Chromium
+        if: steps.check_today.outputs.skip != 'true'
         run: npx playwright install --with-deps chromium
 
       - name: Capture daily evidence (targets.json)
+        if: steps.check_today.outputs.skip != 'true'
         env:
           TARGET_URL: ${{ github.event.inputs.target_url }}
           TARGET_TYPE: ${{ github.event.inputs.target_type || 'bhumi' }}
@@ -69,6 +89,7 @@ jobs:
         run: node scripts/capture.mjs
 
       - name: Cryptographic Timestamp (RFC 3161 via FreeTSA.org — clean per folder)
+        if: steps.check_today.outputs.skip != 'true'
         id: timestamp
         run: |
           RUN_DIR="$(cat evidence/latest_run_dir.txt)"
@@ -141,6 +162,7 @@ jobs:
           fi
 
       - name: Archive evidence permanently (1 folder per day)
+        if: steps.check_today.outputs.skip != 'true'
         id: archive
         run: |
           RUN_DIR="${{ steps.timestamp.outputs.run_dir }}"
@@ -165,7 +187,7 @@ jobs:
           git push
 
       - name: Upload evidence artifact (90 days)
-        if: always()
+        if: always() && steps.check_today.outputs.skip != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: web-evidence-${{ steps.timestamp.outputs.date_stamp || github.run_id }}-${{ github.run_id }}
@@ -175,6 +197,11 @@ jobs:
       - name: Write run summary
         if: always()
         run: |
+          if [ "${{ steps.check_today.outputs.skip }}" = "true" ]; then
+            echo "## Jadwal Cadangan Dilewati" >> "$GITHUB_STEP_SUMMARY"
+            echo "Arsip hari ini (\`archive/${{ steps.check_today.outputs.today_wib }}\`) sudah tersedia, jadi tidak perlu capture ulang." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           echo "## Bukti Harian Web Monitor" >> "$GITHUB_STEP_SUMMARY"
           echo "- **Run ID:** \`${{ github.run_id }}\`" >> "$GITHUB_STEP_SUMMARY"
           echo "- **Folder Arsip:** \`${{ steps.archive.outputs.dest || 'N/A' }}\`" >> "$GITHUB_STEP_SUMMARY"
