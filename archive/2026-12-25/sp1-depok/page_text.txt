@@ -1,0 +1,14 @@
+TARGET_ID: sp1-depok
+TARGET_LABEL: SP1 Verifikasi Surat Depok
+TARGET_URL: https://temankerja.depok.go.id/verifikasi_surat/id/ODJKNZVHY
+FINAL_URL: https://temankerja.depok.go.id/verifikasi_surat/id/ODJKNZVHY
+HTTP_STATUS: 200
+PAGE_TITLE: Teman Kerja | E-Office Pemerintah Kota Depok
+CAPTURED_UTC: 2026-12-25T15:51:54.451Z
+CAPTURED_WIB: 2026-12-25 22:51:54 WIB
+
+=== PAGE TEXT ===
+Surat Masih Dalam Proses
+
+Dalam Proses
+Kode Surat: ODJKNZVHY

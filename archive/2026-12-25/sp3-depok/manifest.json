@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "2.1",
+  "dateWib": "2026-12-25",
+  "id": "sp3-depok",
+  "label": "SP3 Verifikasi Surat Depok",
+  "type": "generic",
+  "targetUrl": "https://temankerja.depok.go.id/verifikasi_surat/id/YJQXMTQ5M",
+  "finalUrl": "https://temankerja.depok.go.id/verifikasi_surat/id/YJQXMTQ5M",
+  "httpStatus": 200,
+  "pageTitle": "Teman Kerja | E-Office Pemerintah Kota Depok",
+  "status": "success",
+  "startedUtc": "2026-12-25T15:52:07.192Z",
+  "startedWib": "2026-12-25 22:52:07 WIB",
+  "finishedUtc": "2026-12-25T15:52:19.605Z",
+  "finishedWib": "2026-12-25 22:52:19 WIB",
+  "steps": [
+    {
+      "step": "open_url",
+      "atUtc": "2026-12-25T15:52:19.512Z",
+      "detail": "https://temankerja.depok.go.id/verifikasi_surat/id/YJQXMTQ5M (HTTP 200)"
+    },
+    {
+      "step": "screenshot_captured",
+      "atUtc": "2026-12-25T15:52:19.602Z",
+      "detail": "fullPage"
+    }
+  ],
+  "summaryText": "Belum login\n\nSurat terdaftar pada sistem\n\nDownload Surat\nNO. REGISTRASI\nYJQXMTQ5M\nJENIS SURAT\nEksternal\nSIFAT SURAT\nBiasa\nPERIHAL SURAT\nPeringatan Ketiga dan Pembongkaran\nSTATUS SURAT SAAT INI\nDitandatangani\nInformasi Surat\nNOMOR SURAT\nB/300/1403/Satpol PP/2026\nPENGIRIM\nSATUAN POLISI PAMONG PRAJA\n29 September 2026\nPENERIMA\n1. Para Pedagang Kaki Lima (PKL) dan Bangunan Liar (Bangli)\n7 Oktober 2026\nPratinjau Surat\nDokumen ini telah ditandatangani secara elektronik menggunakan sertifikat elektronik yang telah diterbitkan oleh\n\n\nBalai Besar Sertifikasi Elektronik (BSrE), Badan Siber dan Sandi Negara\n\n\nDepok, 25 September 2026\n\n\nNomor\n \n: B/300/1403/Satpol PP/2026\n\n\nSifat\n \n: Biasa\n\n\nLampiran\n \n: -\n\n\nPerihal\n \n: Peringatan Ketiga dan Pembongkaran\n\n\nYth.\n \nPara Pedagang kaki Lima (PKL) dan\n\n\nBangunan Liar (Bangli)\n\n\nJl. Raya Bogor KM 30 - 31, RW 01 RW 02, RW 03, 04\n\n\nKelurahan Tugu Kecamatan Cimanggis Kota Depok\n\n\ndi -\n\n\nTempat\n\n\nBerdasarkan :\n\n\n1.\n \nPeraturan\n \nDaerah\n \nKota\n \nDepok\n \nNomor\n \n5\n \nTahun\n \n2022\n \ntentang\n \nPenyelenggaraan\n\n\nKetentraman Masyarak\nat dan Ketertiban Umum Serta Pe\nlindungan Masyarakat\n\n\nPasal 28 tentang Tertib Usaha/ Berjualan :\n\n\n(1)\n \nSetiap\n \norang\n \natau\n \nbadan\n \ndilarang\n \nberjualan\n \ndi\n \njalan,\n \ntrotoar,\n \nJembatan\n\n\nPenyebrangan Orang, pinggir rel kereta, saluran air/drainase, bantaran s\nungai,\n\n\ndan b\nantaran situ/ danau.\n\n\n(2)\n \nSetiap orang atau badan dilarang berjualan di jalur hijau, taman, dan tempat\n\n\numum lainnya kecuali diizinkan oleh ",
+  "attempts": 1,
+  "github": {
+    "repository": "adenan1808/bhumi-evidence-monitor",
+    "runId": "51809647983",
+    "runAttempt": "1",
+    "sha": "575deaf81d3428ff2b9456b80b7891174f8e0ba2",
+    "workflow": "Daily Web Evidence Capture",
+    "runUrl": "https://github.com/adenan1808/bhumi-evidence-monitor/actions/runs/51809647983"
+  },
+  "ignoreHttpsErrors": false,
+  "files": [
+    {
+      "name": "page_text.txt",
+      "bytes": 3540,
+      "sha256": "5a741b0f22048ea2f7fc6ddaa28193fcd9903c3b80a9e4f42fcd8d7e914bc902"
+    },
+    {
+      "name": "screenshot.png",
+      "bytes": 125090,
+      "sha256": "03b7f5773591b2d37c1c2aa4890c2a6d078c1aa40c22283d313b705de6e1e777"
+    }
+  ]
+}
