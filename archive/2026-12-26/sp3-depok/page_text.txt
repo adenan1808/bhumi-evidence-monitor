@@ -1,0 +1,291 @@
+TARGET_ID: sp3-depok
+TARGET_LABEL: SP3 Verifikasi Surat Depok
+TARGET_URL: https://temankerja.depok.go.id/verifikasi_surat/id/YJQXMTQ5M
+FINAL_URL: https://temankerja.depok.go.id/verifikasi_surat/id/YJQXMTQ5M
+HTTP_STATUS: 200
+PAGE_TITLE: Teman Kerja | E-Office Pemerintah Kota Depok
+CAPTURED_UTC: 2026-12-26T07:23:51.710Z
+CAPTURED_WIB: 2026-12-26 14:23:51 WIB
+
+=== PAGE TEXT ===
+Belum login
+
+Surat terdaftar pada sistem
+
+Download Surat
+NO. REGISTRASI
+YJQXMTQ5M
+JENIS SURAT
+Eksternal
+SIFAT SURAT
+Biasa
+PERIHAL SURAT
+Peringatan Ketiga dan Pembongkaran
+STATUS SURAT SAAT INI
+Ditandatangani
+Informasi Surat
+NOMOR SURAT
+B/300/1403/Satpol PP/2026
+PENGIRIM
+SATUAN POLISI PAMONG PRAJA
+29 September 2026
+PENERIMA
+1. Para Pedagang Kaki Lima (PKL) dan Bangunan Liar (Bangli)
+7 Oktober 2026
+Pratinjau Surat
+Dokumen ini telah ditandatangani secara elektronik menggunakan sertifikat elektronik yang telah diterbitkan oleh
+
+
+Balai Besar Sertifikasi Elektronik (BSrE), Badan Siber dan Sandi Negara
+
+
+Depok, 25 September 2026
+
+
+Nomor
+ 
+: B/300/1403/Satpol PP/2026
+
+
+Sifat
+ 
+: Biasa
+
+
+Lampiran
+ 
+: -
+
+
+Perihal
+ 
+: Peringatan Ketiga dan Pembongkaran
+
+
+Yth.
+ 
+Para Pedagang kaki Lima (PKL) dan
+
+
+Bangunan Liar (Bangli)
+
+
+Jl. Raya Bogor KM 30 - 31, RW 01 RW 02, RW 03, 04
+
+
+Kelurahan Tugu Kecamatan Cimanggis Kota Depok
+
+
+di -
+
+
+Tempat
+
+
+Berdasarkan :
+
+
+1.
+ 
+Peraturan
+ 
+Daerah
+ 
+Kota
+ 
+Depok
+ 
+Nomor
+ 
+5
+ 
+Tahun
+ 
+2022
+ 
+tentang
+ 
+Penyelenggaraan
+
+
+Ketentraman Masyarak
+at dan Ketertiban Umum Serta Pe
+lindungan Masyarakat
+
+
+Pasal 28 tentang Tertib Usaha/ Berjualan :
+
+
+(1)
+ 
+Setiap
+ 
+orang
+ 
+atau
+ 
+badan
+ 
+dilarang
+ 
+berjualan
+ 
+di
+ 
+jalan,
+ 
+trotoar,
+ 
+Jembatan
+
+
+Penyebrangan Orang, pinggir rel kereta, saluran air/drainase, bantaran s
+ungai,
+
+
+dan b
+antaran situ/ danau.
+
+
+(2)
+ 
+Setiap orang atau badan dilarang berjualan di jalur hijau, taman, dan tempat
+
+
+umum lainnya kecuali diizinkan oleh pejabat yang berwenang.
+
+
+Pasal 30 tentang Tertib Bangunan :
+
+
+(4)
+ 
+Setiap orang atau badan dilarang mendirikan bangunan pada ruang milik jalan,
+
+
+saluran, sungai, taman dan/atau jalur hijau, kecuali atas izin pejabat yang
+
+
+berwenang.
+
+
+(6)
+ 
+Setiap orang atau badan dilarang mendirikan bangunan di atas tanah milik
+
+
+negara atau Pemerintah Daerah Kota , fasilitas sosial atau fasilitas umum milik
+
+
+Pemerint
+ah Daerah Kota kecuali atas izin pejabat yang berweenang.
+
+
+2.
+ 
+Keputusan Wali Kota Depok, Nomor : 821.27/209/Kpts/SatpolPP/Huk/2025 Tentang Tim
+
+
+Operasi Penertiban Terpadu
+
+
+Sehubungan
+ 
+dengan
+ 
+hal
+ 
+tersebut
+ 
+diminta
+ 
+agar
+ 
+secara
+ 
+sukarela
+ 
+segera
+
+
+memindahkan/membongkar
+ 
+lapak/ba
+ngunan
+ 
+milik
+ 
+Saudara,
+ 
+selambat
+-
+lambatnya
+
+
+Sebelum Pelaksanaan Penertiban Pada Hari Rabu, 7 Oktober 2026.
+
+
+Apab
+i
+l
+a surat ini tidak diindahkan maka akan dilakukan penertiban paksa
+ 
+oleh Tim
+
+
+Operasi Penertiban Terpadu Kota Depok dan segala bentuk kerugian yang ditimbulkan
+
+
+dari penertiban tersebut tidak menjadi tanggung jawab Tim Operasi Penertiban Terpadu
+
+
+Kota Depok
+
+
+Demikian, disampaikan untuk diketahui dan menjadi perhatian.
+
+
+Ditetapkan di Depok
+
+
+pada tanggal
+ 
+25
+ 
+September 2026
+
+
+Kepala Satuan Polisi Pamong Praja,
+
+
+Ditandatangani Secara Elektronik Oleh:
+
+
+Kepala Satuan Polisi Pamong Praja
+
+
+DEDE HIDAYAT SE, M.Si
+
+
+Pembina Tk.I,IV/b
+
+
+PEMERINTAH KOTA DEPOK
+
+
+SATUAN POLISI PAMONG PRAJA
+
+
+Jl. Margonda Raya Nomor 54 Depok 16431 Jawa Barat 16431,
+
+
+Telepon (021) 7762959, 7773610, 7762960, Faksimile (021) 7762959,
+
+
+Laman
+ 
+satpolpp.depok.go.id, Pos
+-
+el depok.satpolpp@gmail.com
+100%
+Copyright 2026 © Pemerintah Kota Depok

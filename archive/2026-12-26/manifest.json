@@ -1,0 +1,421 @@
+{
+  "schemaVersion": "2.0",
+  "dateWib": "2026-12-26",
+  "startedUtc": "2026-12-26T07:20:58.414Z",
+  "startedWib": "2026-12-26 14:20:58 WIB",
+  "finishedUtc": "2026-12-26T07:23:51.744Z",
+  "finishedWib": "2026-12-26 14:23:51 WIB",
+  "totalTargets": 5,
+  "succeededTargets": 5,
+  "failedTargets": 0,
+  "layout": "multi-target-grouped-daily",
+  "github": {
+    "repository": "adenan1808/bhumi-evidence-monitor",
+    "runId": "51914744740",
+    "runAttempt": "1",
+    "sha": "3317892c015c17b0f86e8e1f77c49843e704b46e",
+    "workflow": "Daily Web Evidence Capture",
+    "runUrl": "https://github.com/adenan1808/bhumi-evidence-monitor/actions/runs/51914744740"
+  },
+  "ignoreHttpsErrors": false,
+  "targets": [
+    {
+      "id": "bidang-ad6z9f2",
+      "label": "Bidang Tanah ad6z9f2",
+      "type": "bhumi",
+      "targetUrl": "https://bhumi.atrbpn.go.id/shortlink?id=ad6z9f2",
+      "finalUrl": "https://bhumi.atrbpn.go.id/peta?bbox=106.85842997292639%2C-6.368212746827609%2C106.86097270707268%2C-6.365781660305828&height=912&width=948&x=468&y=457&latitude=-6.366999870670114&longitude=106.8596852467461&recenter=1&recenter=1",
+      "status": "success",
+      "startedUtc": "2026-12-26T07:20:58.494Z",
+      "startedWib": "2026-12-26 14:20:58 WIB",
+      "finishedUtc": "2026-12-26T07:22:08.766Z",
+      "finishedWib": "2026-12-26 14:22:08 WIB",
+      "steps": [
+        {
+          "step": "open_url",
+          "atUtc": "2026-12-26T07:21:05.299Z",
+          "detail": "https://bhumi.atrbpn.go.id/peta?bbox=106.85842997292639%2C-6.368212746827609%2C106.86097270707268%2C-6.365781660305828&height=912&width=948&x=468&y=457&latitude=-6.366999870670114&longitude=106.8596852467461&recenter=1&recenter=1"
+        },
+        {
+          "step": "click_saya_setuju",
+          "atUtc": "2026-12-26T07:21:05.622Z",
+          "detail": ""
+        },
+        {
+          "step": "click_lewati",
+          "atUtc": "2026-12-26T07:21:06.257Z",
+          "detail": ""
+        },
+        {
+          "step": "screenshot_01_peta_awal",
+          "atUtc": "2026-12-26T07:21:08.394Z",
+          "detail": ""
+        },
+        {
+          "step": "click_layers",
+          "atUtc": "2026-12-26T07:21:09.487Z",
+          "detail": ""
+        },
+        {
+          "step": "open_rencana_tata_ruang",
+          "atUtc": "2026-12-26T07:21:10.070Z",
+          "detail": ""
+        },
+        {
+          "step": "add_rtrw_kab_kota",
+          "atUtc": "2026-12-26T07:21:10.174Z",
+          "detail": ""
+        },
+        {
+          "step": "add_rtrw_provinsi",
+          "atUtc": "2026-12-26T07:21:10.227Z",
+          "detail": ""
+        },
+        {
+          "step": "screenshot_02_katalog_rtrw_dipilih",
+          "atUtc": "2026-12-26T07:21:10.421Z",
+          "detail": ""
+        },
+        {
+          "step": "click_terapkan_pada_peta",
+          "atUtc": "2026-12-26T07:21:10.666Z",
+          "detail": ""
+        },
+        {
+          "step": "close_catalog_modal",
+          "atUtc": "2026-12-26T07:21:16.492Z",
+          "detail": ""
+        },
+        {
+          "step": "screenshot_03_peta_rtrw_tombol_analisis",
+          "atUtc": "2026-12-26T07:21:41.571Z",
+          "detail": ""
+        },
+        {
+          "step": "click_analisis_bidang",
+          "atUtc": "2026-12-26T07:21:41.615Z",
+          "detail": ""
+        },
+        {
+          "step": "screenshot_04_analisis_bidang",
+          "atUtc": "2026-12-26T07:22:08.766Z",
+          "detail": ""
+        }
+      ],
+      "summaryText": "Masuk\nMeja Kerja\n-6.367000, 106.859685\nBidang Tanah\n\nTIPE HAK\n\n: Kosong\n\nLUAS (M2)\n\n: 152\n\nNIB\n\n:\n\nAKURASI\n\n: 0.38\n\nAnalisis Bidang\nGoogle Maps\nUlasan\nFavorit\n1 dari 1\n10 m\n\nLayers\n\nProfil Informasi Bidang Tanah\nKosong\n152 m²\nRTRW KAB/KOTA (RENCANA TATA RUANG WILAYAH KABUPATEN/KOTA)\nTidak Ditemukan\n\nTidak ada data tumpang tindih untuk layer ini pada koordinat bidang tanah yang dipilih.\n\nRTRW PROVINSI (RENCANA TATA RUANG WILAYAH PROVINSI)\nTidak Ditemukan\n\nTidak ada data tumpang tindih untuk layer ini pada koordinat bidang tanah yang dipilih.\n\nTutup",
+      "attempts": 1
+    },
+    {
+      "id": "bidang-p580075",
+      "label": "Bidang Tanah p580075",
+      "type": "bhumi",
+      "targetUrl": "https://bhumi.atrbpn.go.id/shortlink?id=p580075",
+      "finalUrl": "https://bhumi.atrbpn.go.id/peta?bbox=106.85848495821352%2C-6.368284719609079%2C106.86091772178952%2C-6.365709687174856&height=966&width=907&x=427&y=457&latitude=-6.366927897709772&longitude=106.85963026146374&recenter=1",
+      "status": "success",
+      "startedUtc": "2026-12-26T07:22:08.777Z",
+      "startedWib": "2026-12-26 14:22:08 WIB",
+      "finishedUtc": "2026-12-26T07:23:19.497Z",
+      "finishedWib": "2026-12-26 14:23:19 WIB",
+      "steps": [
+        {
+          "step": "open_url",
+          "atUtc": "2026-12-26T07:22:15.558Z",
+          "detail": "https://bhumi.atrbpn.go.id/peta?bbox=106.85848495821352%2C-6.368284719609079%2C106.86091772178952%2C-6.365709687174856&height=966&width=907&x=427&y=457&latitude=-6.366927897709772&longitude=106.85963026146374&recenter=1"
+        },
+        {
+          "step": "click_saya_setuju",
+          "atUtc": "2026-12-26T07:22:16.721Z",
+          "detail": ""
+        },
+        {
+          "step": "click_lewati",
+          "atUtc": "2026-12-26T07:22:17.005Z",
+          "detail": ""
+        },
+        {
+          "step": "screenshot_01_peta_awal",
+          "atUtc": "2026-12-26T07:22:19.103Z",
+          "detail": ""
+        },
+        {
+          "step": "click_layers",
+          "atUtc": "2026-12-26T07:22:20.167Z",
+          "detail": ""
+        },
+        {
+          "step": "open_rencana_tata_ruang",
+          "atUtc": "2026-12-26T07:22:20.745Z",
+          "detail": ""
+        },
+        {
+          "step": "add_rtrw_kab_kota",
+          "atUtc": "2026-12-26T07:22:20.818Z",
+          "detail": ""
+        },
+        {
+          "step": "add_rtrw_provinsi",
+          "atUtc": "2026-12-26T07:22:20.921Z",
+          "detail": ""
+        },
+        {
+          "step": "screenshot_02_katalog_rtrw_dipilih",
+          "atUtc": "2026-12-26T07:22:21.183Z",
+          "detail": ""
+        },
+        {
+          "step": "click_terapkan_pada_peta",
+          "atUtc": "2026-12-26T07:22:21.403Z",
+          "detail": ""
+        },
+        {
+          "step": "close_catalog_modal",
+          "atUtc": "2026-12-26T07:22:27.222Z",
+          "detail": ""
+        },
+        {
+          "step": "screenshot_03_peta_rtrw_tombol_analisis",
+          "atUtc": "2026-12-26T07:22:52.302Z",
+          "detail": ""
+        },
+        {
+          "step": "click_analisis_bidang",
+          "atUtc": "2026-12-26T07:22:52.345Z",
+          "detail": ""
+        },
+        {
+          "step": "screenshot_04_analisis_bidang",
+          "atUtc": "2026-12-26T07:23:19.497Z",
+          "detail": ""
+        }
+      ],
+      "summaryText": "Masuk\nMeja Kerja\n-6.366928, 106.859630\nBidang Tanah\n\nTIPE HAK\n\n: Kosong\n\nLUAS (M2)\n\n: 47\n\nNIB\n\n:\n\nAKURASI\n\n: 0.38\n\nAnalisis Bidang\nGoogle Maps\nUlasan\nFavorit\n1 dari 2\n10 m\n\nLayers\n\nProfil Informasi Bidang Tanah\nKosong\n47 m²\nRTRW KAB/KOTA (RENCANA TATA RUANG WILAYAH KABUPATEN/KOTA)\nTidak Ditemukan\n\nTidak ada data tumpang tindih untuk layer ini pada koordinat bidang tanah yang dipilih.\n\nRTRW PROVINSI (RENCANA TATA RUANG WILAYAH PROVINSI)\nTidak Ditemukan\n\nTidak ada data tumpang tindih untuk layer ini pada koordinat bidang tanah yang dipilih.\n\nTutup",
+      "attempts": 1
+    },
+    {
+      "id": "sp1-depok",
+      "label": "SP1 Verifikasi Surat Depok",
+      "type": "generic",
+      "targetUrl": "https://temankerja.depok.go.id/verifikasi_surat/id/ODJKNZVHY",
+      "finalUrl": "https://temankerja.depok.go.id/verifikasi_surat/id/ODJKNZVHY",
+      "httpStatus": 200,
+      "pageTitle": "Teman Kerja | E-Office Pemerintah Kota Depok",
+      "status": "success",
+      "startedUtc": "2026-12-26T07:23:19.522Z",
+      "startedWib": "2026-12-26 14:23:19 WIB",
+      "finishedUtc": "2026-12-26T07:23:28.425Z",
+      "finishedWib": "2026-12-26 14:23:28 WIB",
+      "steps": [
+        {
+          "step": "open_url",
+          "atUtc": "2026-12-26T07:23:28.377Z",
+          "detail": "https://temankerja.depok.go.id/verifikasi_surat/id/ODJKNZVHY (HTTP 200)"
+        },
+        {
+          "step": "screenshot_captured",
+          "atUtc": "2026-12-26T07:23:28.422Z",
+          "detail": "fullPage"
+        }
+      ],
+      "summaryText": "Surat Masih Dalam Proses\n\nDalam Proses\nKode Surat: ODJKNZVHY",
+      "attempts": 1
+    },
+    {
+      "id": "sp2-depok",
+      "label": "SP2 Verifikasi Surat Depok",
+      "type": "generic",
+      "targetUrl": "https://temankerja.depok.go.id/verifikasi_surat/id/N2I1YTDKY",
+      "finalUrl": "https://temankerja.depok.go.id/verifikasi_surat/id/N2I1YTDKY",
+      "httpStatus": 200,
+      "pageTitle": "Teman Kerja | E-Office Pemerintah Kota Depok",
+      "status": "success",
+      "startedUtc": "2026-12-26T07:23:28.430Z",
+      "startedWib": "2026-12-26 14:23:28 WIB",
+      "finishedUtc": "2026-12-26T07:23:40.042Z",
+      "finishedWib": "2026-12-26 14:23:40 WIB",
+      "steps": [
+        {
+          "step": "open_url",
+          "atUtc": "2026-12-26T07:23:39.928Z",
+          "detail": "https://temankerja.depok.go.id/verifikasi_surat/id/N2I1YTDKY (HTTP 200)"
+        },
+        {
+          "step": "screenshot_captured",
+          "atUtc": "2026-12-26T07:23:40.039Z",
+          "detail": "fullPage"
+        }
+      ],
+      "summaryText": "Belum login\n\nSurat terdaftar pada sistem\n\nDownload Surat\nNO. REGISTRASI\nN2I1YTDKY\nJENIS SURAT\nEksternal\nSIFAT SURAT\nBiasa\nPERIHAL SURAT\nPeringatan Kedua\nSTATUS SURAT SAAT INI\nDitandatangani\nInformasi Surat\nNOMOR SURAT\nB/300/1402/Satpol PP/2026\nPENGIRIM\nSATUAN POLISI PAMONG PRAJA\n29 September 2026\nPENERIMA\n1. Para Pedagang Kaki Lima (PKL) dan Bangunan Liar (Bangli)\n7 Oktober 2026\nPratinjau Surat\nDokumen ini telah ditandatangani secara elektronik menggunakan sertifikat elektronik yang telah diterbitkan oleh\n\n\nBalai Besar Sertifikasi Elektronik (BSrE), Badan Siber dan Sandi Negara\n\n\nDepok, 25 September 2026\n\n\nNomor\n \n: B/300/1402/Satpol PP/2026\n\n\nSifat\n \n: Biasa\n\n\nLampiran\n \n: -\n\n\nPerihal\n \n: Peringatan Kedua\n\n\nYth.\n \nPara Pedagang kaki Lima (PKL) dan\n\n\nBangunan Liar (Bangli)\n\n\nJl. Raya Bogor KM 30 - 31, RW 01 RW 02, RW 03, 04\n\n\nKelurahan Tugu Kecamatan Cimanggis Kota Depok\n\n\ndi -\n\n\nTempat\n\n\nBerdasarkan :\n\n\n1.\n \nPeraturan\n \nDaerah\n \nKota\n \nDepok\n \nNomor\n \n5\n \nTahun\n \n2022\n \ntentang\n \nPenyelenggaraan\n\n\nKetentraman Masyarak\nat dan Ketertiban Umum\n \nSerta Pe\nlindungan Masyarakat\n\n\nPasal 28 tentang Tertib Usaha/ Berjualan :\n\n\n(1)\n \nSetiap\n \norang\n \natau\n \nbadan\n \ndilarang\n \nberjualan\n \ndi\n \njalan,\n \ntrotoar,\n \nJembatan\n\n\nPenyebrangan Orang, pinggir rel kereta, saluran air/drainase, bantaran s\nungai,\n\n\ndan bantaran situ/ danau.\n\n\n(2)\n \nSetiap orang atau badan dilarang berjualan di jalur hijau, taman, dan tempat\n\n\numum lainnya kecuali diizinkan oleh pejabat yang berwenang.\n\n\nPasal 30 ",
+      "attempts": 1
+    },
+    {
+      "id": "sp3-depok",
+      "label": "SP3 Verifikasi Surat Depok",
+      "type": "generic",
+      "targetUrl": "https://temankerja.depok.go.id/verifikasi_surat/id/YJQXMTQ5M",
+      "finalUrl": "https://temankerja.depok.go.id/verifikasi_surat/id/YJQXMTQ5M",
+      "httpStatus": 200,
+      "pageTitle": "Teman Kerja | E-Office Pemerintah Kota Depok",
+      "status": "success",
+      "startedUtc": "2026-12-26T07:23:40.047Z",
+      "startedWib": "2026-12-26 14:23:40 WIB",
+      "finishedUtc": "2026-12-26T07:23:51.710Z",
+      "finishedWib": "2026-12-26 14:23:51 WIB",
+      "steps": [
+        {
+          "step": "open_url",
+          "atUtc": "2026-12-26T07:23:51.591Z",
+          "detail": "https://temankerja.depok.go.id/verifikasi_surat/id/YJQXMTQ5M (HTTP 200)"
+        },
+        {
+          "step": "screenshot_captured",
+          "atUtc": "2026-12-26T07:23:51.708Z",
+          "detail": "fullPage"
+        }
+      ],
+      "summaryText": "Belum login\n\nSurat terdaftar pada sistem\n\nDownload Surat\nNO. REGISTRASI\nYJQXMTQ5M\nJENIS SURAT\nEksternal\nSIFAT SURAT\nBiasa\nPERIHAL SURAT\nPeringatan Ketiga dan Pembongkaran\nSTATUS SURAT SAAT INI\nDitandatangani\nInformasi Surat\nNOMOR SURAT\nB/300/1403/Satpol PP/2026\nPENGIRIM\nSATUAN POLISI PAMONG PRAJA\n29 September 2026\nPENERIMA\n1. Para Pedagang Kaki Lima (PKL) dan Bangunan Liar (Bangli)\n7 Oktober 2026\nPratinjau Surat\nDokumen ini telah ditandatangani secara elektronik menggunakan sertifikat elektronik yang telah diterbitkan oleh\n\n\nBalai Besar Sertifikasi Elektronik (BSrE), Badan Siber dan Sandi Negara\n\n\nDepok, 25 September 2026\n\n\nNomor\n \n: B/300/1403/Satpol PP/2026\n\n\nSifat\n \n: Biasa\n\n\nLampiran\n \n: -\n\n\nPerihal\n \n: Peringatan Ketiga dan Pembongkaran\n\n\nYth.\n \nPara Pedagang kaki Lima (PKL) dan\n\n\nBangunan Liar (Bangli)\n\n\nJl. Raya Bogor KM 30 - 31, RW 01 RW 02, RW 03, 04\n\n\nKelurahan Tugu Kecamatan Cimanggis Kota Depok\n\n\ndi -\n\n\nTempat\n\n\nBerdasarkan :\n\n\n1.\n \nPeraturan\n \nDaerah\n \nKota\n \nDepok\n \nNomor\n \n5\n \nTahun\n \n2022\n \ntentang\n \nPenyelenggaraan\n\n\nKetentraman Masyarak\nat dan Ketertiban Umum Serta Pe\nlindungan Masyarakat\n\n\nPasal 28 tentang Tertib Usaha/ Berjualan :\n\n\n(1)\n \nSetiap\n \norang\n \natau\n \nbadan\n \ndilarang\n \nberjualan\n \ndi\n \njalan,\n \ntrotoar,\n \nJembatan\n\n\nPenyebrangan Orang, pinggir rel kereta, saluran air/drainase, bantaran s\nungai,\n\n\ndan b\nantaran situ/ danau.\n\n\n(2)\n \nSetiap orang atau badan dilarang berjualan di jalur hijau, taman, dan tempat\n\n\numum lainnya kecuali diizinkan oleh ",
+      "attempts": 1
+    }
+  ],
+  "files": [
+    {
+      "name": "bidang-ad6z9f2/01_peta_awal.png",
+      "bytes": 256652,
+      "sha256": "cede637561b0fe81ed5faaf6e1264f3332230dccf4c17c50a114e6a582c02ffd"
+    },
+    {
+      "name": "bidang-ad6z9f2/02_katalog_rtrw_dipilih.png",
+      "bytes": 205655,
+      "sha256": "f26aebe16ca3245b4bfb821d5097a9f015c737fd0179fd2887a0cf0659366c47"
+    },
+    {
+      "name": "bidang-ad6z9f2/03_peta_rtrw_tombol_analisis.png",
+      "bytes": 249645,
+      "sha256": "89b3807e1cd7a7a84fee9a6e1b4093d63baf8034ae1056ed4ef72df763865126"
+    },
+    {
+      "name": "bidang-ad6z9f2/04_analisis_bidang.png",
+      "bytes": 209952,
+      "sha256": "fb906d76f7bb0c14024ce53f16d0cd9e20a4fb28fd8bb60c449d7cd0f3cd930e"
+    },
+    {
+      "name": "bidang-ad6z9f2/analisis_text.txt",
+      "bytes": 1181,
+      "sha256": "ed81279f95793c35d305d943a4b98e1ddc71ea4d5a26f568cbeb701aa3ceb20c"
+    },
+    {
+      "name": "bidang-ad6z9f2/api_responses.json",
+      "bytes": 37336,
+      "sha256": "48225f1271c17353d9a50fab959a2207b029dbcdc6a5c97230ff84ccdedd23e3"
+    },
+    {
+      "name": "bidang-ad6z9f2/manifest.json",
+      "bytes": 4443,
+      "sha256": "58b4409e28be50b8930d8587dae9579a645f8d9b4b9907beb9e042a6bdad9046"
+    },
+    {
+      "name": "bidang-ad6z9f2/SHA256SUMS.txt",
+      "bytes": 614,
+      "sha256": "e5045700a254c0a3094a3c7457a050d34245ce1a3733e543d5b16e38d325822e"
+    },
+    {
+      "name": "bidang-p580075/01_peta_awal.png",
+      "bytes": 252434,
+      "sha256": "3dca24d3a8a121d83d6b1ffea2c51d3a40214ab78899ccc24daf6215f295ddef"
+    },
+    {
+      "name": "bidang-p580075/02_katalog_rtrw_dipilih.png",
+      "bytes": 211134,
+      "sha256": "007d990cb7583ad77c8a84b5a71c1a1132a2b15c525c14ef56cdf7abda13f677"
+    },
+    {
+      "name": "bidang-p580075/03_peta_rtrw_tombol_analisis.png",
+      "bytes": 254402,
+      "sha256": "c439f532366db08f4fe348927396ddc219192421a6eb017cc29079fe997a9afa"
+    },
+    {
+      "name": "bidang-p580075/04_analisis_bidang.png",
+      "bytes": 213930,
+      "sha256": "46fecdb3f2c70163c4851873ff5973a1e3fe154b43ab1c04af9d2c2be1b13fb4"
+    },
+    {
+      "name": "bidang-p580075/analisis_text.txt",
+      "bytes": 1168,
+      "sha256": "8383d1f24462303123aceddf9d96e7df39d1d5eee88a3fcf1512a08bb18c4d36"
+    },
+    {
+      "name": "bidang-p580075/api_responses.json",
+      "bytes": 38784,
+      "sha256": "44a6ba72b7d4ef8f8ba781ad5d3a916ef56810accaa08fa584c5611255abe4c0"
+    },
+    {
+      "name": "bidang-p580075/manifest.json",
+      "bytes": 4421,
+      "sha256": "861ae4771abe1ef5a79dd1bb6dc08daba5846c2531a28a0ce51c3d26ef563b9a"
+    },
+    {
+      "name": "bidang-p580075/SHA256SUMS.txt",
+      "bytes": 614,
+      "sha256": "4375486ab73b62cf61c8605a5f4c694375ab86c1421ef43dca26c11c4192a75c"
+    },
+    {
+      "name": "sp1-depok/manifest.json",
+      "bytes": 1652,
+      "sha256": "6cb44a5d4940e245af696007bd0208244517b2537610bcb6187d96cc72f3bd86"
+    },
+    {
+      "name": "sp1-depok/page_text.txt",
+      "bytes": 437,
+      "sha256": "1ee6e62727d326860d1ec3462776ff8d37d6bf3a5ed8c5364811592a01058f35"
+    },
+    {
+      "name": "sp1-depok/screenshot.png",
+      "bytes": 20841,
+      "sha256": "f7483c92cec7a614796a28354c2a39400aaa6cbbc748fe5000ef2aaa5be3bb42"
+    },
+    {
+      "name": "sp1-depok/SHA256SUMS.txt",
+      "bytes": 241,
+      "sha256": "1744745e632c657235b4d66cccdfc65f8bc623d8d40fb4b5289bdc7be29423e8"
+    },
+    {
+      "name": "sp2-depok/manifest.json",
+      "bytes": 3239,
+      "sha256": "8b3ed271e4a66c7b14e833046fbf3d4dbd4641e888a479e253372dc2b416eaf2"
+    },
+    {
+      "name": "sp2-depok/page_text.txt",
+      "bytes": 3507,
+      "sha256": "b784a04f4d16f76a434c066d39421577dec4482775602024bcd5432cc9cd5c7b"
+    },
+    {
+      "name": "sp2-depok/screenshot.png",
+      "bytes": 123942,
+      "sha256": "f22f7fc6541fdc2ccba302b7f48ada482f00ff63a3966ee8dbcd4c4a813be9d5"
+    },
+    {
+      "name": "sp2-depok/SHA256SUMS.txt",
+      "bytes": 241,
+      "sha256": "90ad765d790532d8102129ceda875b9fb6d38a7b24edc6e2e926e6d4b255ffde"
+    },
+    {
+      "name": "sp3-depok/manifest.json",
+      "bytes": 3235,
+      "sha256": "1d4326c6c8a98594b4f5cecddc1cd69db655471388338a287d6e9b3d9e29e3af"
+    },
+    {
+      "name": "sp3-depok/page_text.txt",
+      "bytes": 3540,
+      "sha256": "a2ac45aed854cf946c0be4f288cdf9fbd303398b723585461d5ceaa714204c7a"
+    },
+    {
+      "name": "sp3-depok/screenshot.png",
+      "bytes": 125090,
+      "sha256": "03b7f5773591b2d37c1c2aa4890c2a6d078c1aa40c22283d313b705de6e1e777"
+    },
+    {
+      "name": "sp3-depok/SHA256SUMS.txt",
+      "bytes": 241,
+      "sha256": "e60b001f88474456da6fead9877655922d746d67fe98ecb6d9b4e242c5008c99"
+    }
+  ]
+}
