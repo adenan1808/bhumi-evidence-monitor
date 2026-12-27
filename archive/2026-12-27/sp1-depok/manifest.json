@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "2.1",
+  "dateWib": "2026-12-27",
+  "id": "sp1-depok",
+  "label": "SP1 Verifikasi Surat Depok",
+  "type": "generic",
+  "targetUrl": "https://temankerja.depok.go.id/verifikasi_surat/id/ODJKNZVHY",
+  "finalUrl": "https://temankerja.depok.go.id/verifikasi_surat/id/ODJKNZVHY",
+  "httpStatus": 200,
+  "pageTitle": "Teman Kerja | E-Office Pemerintah Kota Depok",
+  "status": "success",
+  "startedUtc": "2026-12-27T07:23:10.004Z",
+  "startedWib": "2026-12-27 14:23:10 WIB",
+  "finishedUtc": "2026-12-27T07:23:17.885Z",
+  "finishedWib": "2026-12-27 14:23:17 WIB",
+  "steps": [
+    {
+      "step": "open_url",
+      "atUtc": "2026-12-27T07:23:17.819Z",
+      "detail": "https://temankerja.depok.go.id/verifikasi_surat/id/ODJKNZVHY (HTTP 200)"
+    },
+    {
+      "step": "screenshot_captured",
+      "atUtc": "2026-12-27T07:23:17.881Z",
+      "detail": "fullPage"
+    }
+  ],
+  "summaryText": "Surat Masih Dalam Proses\n\nDalam Proses\nKode Surat: ODJKNZVHY",
+  "attempts": 1,
+  "github": {
+    "repository": "adenan1808/bhumi-evidence-monitor",
+    "runId": "52074299293",
+    "runAttempt": "1",
+    "sha": "54b0ca754323950d34a7dcb0fbf19ad502c53226",
+    "workflow": "Daily Web Evidence Capture",
+    "runUrl": "https://github.com/adenan1808/bhumi-evidence-monitor/actions/runs/52074299293"
+  },
+  "ignoreHttpsErrors": false,
+  "files": [
+    {
+      "name": "page_text.txt",
+      "bytes": 437,
+      "sha256": "0aad4fe6d0697fb2240ae214e7ee89944d33a97360bbc305ff75449d7c461940"
+    },
+    {
+      "name": "screenshot.png",
+      "bytes": 20802,
+      "sha256": "7b72c4d4ddbb6d092438a8859cff7270d4d5e107b0451d117e59d033c8823b2b"
+    }
+  ]
+}
