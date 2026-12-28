@@ -1,0 +1,3 @@
+6d5bb3668fcad81905cedb02286f5a2f19fea281faf56f427d4a3030d42b889b  page_text.txt
+4d61b5cddca04cf3396ea82db39fd960474e98ae4e82f8e733768fd1ce6bb382  screenshot.png
+59caae5bb1e7d6149a0f23e5dc114a1e93c5b6b47d9e905ff1ab59a1a43e430b  manifest.json
