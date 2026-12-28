@@ -1,0 +1,15 @@
+TARGET_ID: sp2-depok
+TARGET_LABEL: SP2 Verifikasi Surat Depok
+TARGET_URL: https://temankerja.depok.go.id/verifikasi_surat/id/N2I1YTDKY
+FINAL_URL: https://temankerja.depok.go.id/verifikasi_surat/id/N2I1YTDKY
+HTTP_STATUS: 200
+PAGE_TITLE: Request Rejected
+CAPTURED_UTC: 2026-12-28T19:15:20.760Z
+CAPTURED_WIB: 2026-12-29 02:15:20 WIB
+
+=== PAGE TEXT ===
+The requested URL was rejected. Please consult with your administrator.
+
+Your support ID is: 9493719835679297829
+
+[Go Back]
