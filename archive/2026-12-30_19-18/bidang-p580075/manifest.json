@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "2.1",
+  "dateWib": "2026-12-30",
+  "id": "bidang-p580075",
+  "label": "Bidang Tanah p580075",
+  "type": "bhumi",
+  "targetUrl": "https://bhumi.atrbpn.go.id/shortlink?id=p580075",
+  "finalUrl": "https://bhumi.atrbpn.go.id/peta?bbox=106.85848495821352%2C-6.368284719609079%2C106.86091772178952%2C-6.365709687174856&height=966&width=907&x=427&y=457&latitude=-6.366927897709772&longitude=106.85963026146374&recenter=1",
+  "status": "error",
+  "error": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for getByText('Rencana Tata Ruang', { exact: true }).first() to be visible\n",
+  "startedUtc": "2026-12-30T12:19:58.870Z",
+  "startedWib": "2026-12-30 19:19:58 WIB",
+  "finishedUtc": "2026-12-30T12:20:23.237Z",
+  "finishedWib": "2026-12-30 19:20:23 WIB",
+  "steps": [
+    {
+      "step": "open_url",
+      "atUtc": "2026-12-30T12:20:04.573Z",
+      "detail": "https://bhumi.atrbpn.go.id/peta?bbox=106.85848495821352%2C-6.368284719609079%2C106.86091772178952%2C-6.365709687174856&height=966&width=907&x=427&y=457&latitude=-6.366927897709772&longitude=106.85963026146374&recenter=1"
+    },
+    {
+      "step": "click_saya_setuju",
+      "atUtc": "2026-12-30T12:20:05.678Z",
+      "detail": ""
+    },
+    {
+      "step": "click_lewati",
+      "atUtc": "2026-12-30T12:20:06.273Z",
+      "detail": ""
+    },
+    {
+      "step": "screenshot_01_peta_awal",
+      "atUtc": "2026-12-30T12:20:07.899Z",
+      "detail": ""
+    },
+    {
+      "step": "click_layers",
+      "atUtc": "2026-12-30T12:20:07.978Z",
+      "detail": ""
+    }
+  ],
+  "attempts": 2,
+  "github": {
+    "repository": "adenan1808/bhumi-evidence-monitor",
+    "runId": "52748318835",
+    "runAttempt": "1",
+    "sha": "19a820899e97f079e724fe6a23fd98b438a8d102",
+    "workflow": "Daily Web Evidence Capture",
+    "runUrl": "https://github.com/adenan1808/bhumi-evidence-monitor/actions/runs/52748318835"
+  },
+  "ignoreHttpsErrors": false,
+  "files": [
+    {
+      "name": "01_peta_awal.png",
+      "bytes": 462567,
+      "sha256": "9a3252bf1187314bff80be363d2ece24575e4bd8bc9284024b4877dda747c1de"
+    },
+    {
+      "name": "error_state.png",
+      "bytes": 302024,
+      "sha256": "ff6c3fd35296d853478249f21434d2ee8ee3c9c9484144c4da4b59933d5da359"
+    }
+  ]
+}

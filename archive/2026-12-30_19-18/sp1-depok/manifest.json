@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "2.1",
+  "dateWib": "2026-12-30",
+  "id": "sp1-depok",
+  "label": "SP1 Verifikasi Surat Depok",
+  "type": "generic",
+  "targetUrl": "https://temankerja.depok.go.id/verifikasi_surat/id/ODJKNZVHY",
+  "finalUrl": "https://temankerja.depok.go.id/verifikasi_surat/id/ODJKNZVHY",
+  "httpStatus": 200,
+  "pageTitle": "Request Rejected",
+  "status": "success",
+  "startedUtc": "2026-12-30T12:20:23.247Z",
+  "startedWib": "2026-12-30 19:20:23 WIB",
+  "finishedUtc": "2026-12-30T12:20:28.749Z",
+  "finishedWib": "2026-12-30 19:20:28 WIB",
+  "steps": [
+    {
+      "step": "open_url",
+      "atUtc": "2026-12-30T12:20:28.691Z",
+      "detail": "https://temankerja.depok.go.id/verifikasi_surat/id/ODJKNZVHY (HTTP 200)"
+    },
+    {
+      "step": "screenshot_captured",
+      "atUtc": "2026-12-30T12:20:28.745Z",
+      "detail": "fullPage"
+    }
+  ],
+  "summaryText": "The requested URL was rejected. Please consult with your administrator.\n\nYour support ID is: 9493719835694923814\n\n[Go Back]",
+  "attempts": 1,
+  "github": {
+    "repository": "adenan1808/bhumi-evidence-monitor",
+    "runId": "52748318835",
+    "runAttempt": "1",
+    "sha": "19a820899e97f079e724fe6a23fd98b438a8d102",
+    "workflow": "Daily Web Evidence Capture",
+    "runUrl": "https://github.com/adenan1808/bhumi-evidence-monitor/actions/runs/52748318835"
+  },
+  "ignoreHttpsErrors": false,
+  "files": [
+    {
+      "name": "page_text.txt",
+      "bytes": 472,
+      "sha256": "843bc442efce733471960ed8bbb98ce3ed05deb687e06c813d16989e8bc5dcf4"
+    },
+    {
+      "name": "screenshot.png",
+      "bytes": 15453,
+      "sha256": "61deaf86656dd42ec931539e82da0d85677bbf280d3d308e791079cf8176a8df"
+    }
+  ]
+}
