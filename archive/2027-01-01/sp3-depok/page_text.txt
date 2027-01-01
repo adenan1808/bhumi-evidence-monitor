@@ -1,0 +1,15 @@
+TARGET_ID: sp3-depok
+TARGET_LABEL: SP3 Verifikasi Surat Depok
+TARGET_URL: https://temankerja.depok.go.id/verifikasi_surat/id/YJQXMTQ5M
+FINAL_URL: https://temankerja.depok.go.id/verifikasi_surat/id/YJQXMTQ5M
+HTTP_STATUS: 200
+PAGE_TITLE: Request Rejected
+CAPTURED_UTC: 2027-01-01T08:31:58.680Z
+CAPTURED_WIB: 2027-01-01 15:31:58 WIB
+
+=== PAGE TEXT ===
+The requested URL was rejected. Please consult with your administrator.
+
+Your support ID is: 9493719835699505559
+
+[Go Back]
