@@ -1,0 +1,291 @@
+{
+  "schemaVersion": "2.0",
+  "dateWib": "2027-01-01",
+  "startedUtc": "2027-01-01T16:47:55.219Z",
+  "startedWib": "2027-01-01 23:47:55 WIB",
+  "finishedUtc": "2027-01-01T16:50:00.257Z",
+  "finishedWib": "2027-01-01 23:50:00 WIB",
+  "totalTargets": 5,
+  "succeededTargets": 3,
+  "failedTargets": 2,
+  "layout": "multi-target-grouped-daily",
+  "github": {
+    "repository": "adenan1808/bhumi-evidence-monitor",
+    "runId": "53168308459",
+    "runAttempt": "1",
+    "sha": "ad13ee190c013b0e2a33da9760c336418b1552f1",
+    "workflow": "Daily Web Evidence Capture",
+    "runUrl": "https://github.com/adenan1808/bhumi-evidence-monitor/actions/runs/53168308459"
+  },
+  "ignoreHttpsErrors": false,
+  "targets": [
+    {
+      "id": "bidang-ad6z9f2",
+      "label": "Bidang Tanah ad6z9f2",
+      "type": "bhumi",
+      "targetUrl": "https://bhumi.atrbpn.go.id/shortlink?id=ad6z9f2",
+      "finalUrl": "https://bhumi.atrbpn.go.id/peta?bbox=106.85842997292639%2C-6.368212746827609%2C106.86097270707268%2C-6.365781660305828&height=912&width=948&x=468&y=457&latitude=-6.366999870670114&longitude=106.8596852467461&recenter=1&recenter=1",
+      "status": "error",
+      "error": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for getByText('Rencana Tata Ruang', { exact: true }).first() to be visible\n",
+      "startedUtc": "2027-01-01T16:48:25.652Z",
+      "startedWib": "2027-01-01 23:48:25 WIB",
+      "finishedUtc": "2027-01-01T16:48:50.994Z",
+      "finishedWib": "2027-01-01 23:48:50 WIB",
+      "steps": [
+        {
+          "step": "open_url",
+          "atUtc": "2027-01-01T16:48:32.322Z",
+          "detail": "https://bhumi.atrbpn.go.id/peta?bbox=106.85842997292639%2C-6.368212746827609%2C106.86097270707268%2C-6.365781660305828&height=912&width=948&x=468&y=457&latitude=-6.366999870670114&longitude=106.8596852467461&recenter=1&recenter=1"
+        },
+        {
+          "step": "click_saya_setuju",
+          "atUtc": "2027-01-01T16:48:33.940Z",
+          "detail": ""
+        },
+        {
+          "step": "click_lewati",
+          "atUtc": "2027-01-01T16:48:34.084Z",
+          "detail": ""
+        },
+        {
+          "step": "screenshot_01_peta_awal",
+          "atUtc": "2027-01-01T16:48:35.698Z",
+          "detail": ""
+        },
+        {
+          "step": "click_layers",
+          "atUtc": "2027-01-01T16:48:35.785Z",
+          "detail": ""
+        }
+      ],
+      "attempts": 2
+    },
+    {
+      "id": "bidang-p580075",
+      "label": "Bidang Tanah p580075",
+      "type": "bhumi",
+      "targetUrl": "https://bhumi.atrbpn.go.id/shortlink?id=p580075",
+      "finalUrl": "https://bhumi.atrbpn.go.id/peta?bbox=106.85848495821352%2C-6.368284719609079%2C106.86091772178952%2C-6.365709687174856&height=966&width=907&x=427&y=457&latitude=-6.366927897709772&longitude=106.85963026146374&recenter=1",
+      "status": "error",
+      "error": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for getByText('Rencana Tata Ruang', { exact: true }).first() to be visible\n",
+      "startedUtc": "2027-01-01T16:49:20.190Z",
+      "startedWib": "2027-01-01 23:49:20 WIB",
+      "finishedUtc": "2027-01-01T16:49:44.075Z",
+      "finishedWib": "2027-01-01 23:49:44 WIB",
+      "steps": [
+        {
+          "step": "open_url",
+          "atUtc": "2027-01-01T16:49:25.676Z",
+          "detail": "https://bhumi.atrbpn.go.id/peta?bbox=106.85848495821352%2C-6.368284719609079%2C106.86091772178952%2C-6.365709687174856&height=966&width=907&x=427&y=457&latitude=-6.366927897709772&longitude=106.85963026146374&recenter=1"
+        },
+        {
+          "step": "click_saya_setuju",
+          "atUtc": "2027-01-01T16:49:27.024Z",
+          "detail": ""
+        },
+        {
+          "step": "click_lewati",
+          "atUtc": "2027-01-01T16:49:27.141Z",
+          "detail": ""
+        },
+        {
+          "step": "screenshot_01_peta_awal",
+          "atUtc": "2027-01-01T16:49:28.771Z",
+          "detail": ""
+        },
+        {
+          "step": "click_layers",
+          "atUtc": "2027-01-01T16:49:28.878Z",
+          "detail": ""
+        }
+      ],
+      "attempts": 2
+    },
+    {
+      "id": "sp1-depok",
+      "label": "SP1 Verifikasi Surat Depok",
+      "type": "generic",
+      "targetUrl": "https://temankerja.depok.go.id/verifikasi_surat/id/ODJKNZVHY",
+      "finalUrl": "https://temankerja.depok.go.id/verifikasi_surat/id/ODJKNZVHY",
+      "httpStatus": 200,
+      "pageTitle": "Request Rejected",
+      "status": "success",
+      "startedUtc": "2027-01-01T16:49:44.088Z",
+      "startedWib": "2027-01-01 23:49:44 WIB",
+      "finishedUtc": "2027-01-01T16:49:49.746Z",
+      "finishedWib": "2027-01-01 23:49:49 WIB",
+      "steps": [
+        {
+          "step": "open_url",
+          "atUtc": "2027-01-01T16:49:49.678Z",
+          "detail": "https://temankerja.depok.go.id/verifikasi_surat/id/ODJKNZVHY (HTTP 200)"
+        },
+        {
+          "step": "screenshot_captured",
+          "atUtc": "2027-01-01T16:49:49.741Z",
+          "detail": "fullPage"
+        }
+      ],
+      "summaryText": "The requested URL was rejected. Please consult with your administrator.\n\nYour support ID is: 9493719835689061655\n\n[Go Back]",
+      "attempts": 1
+    },
+    {
+      "id": "sp2-depok",
+      "label": "SP2 Verifikasi Surat Depok",
+      "type": "generic",
+      "targetUrl": "https://temankerja.depok.go.id/verifikasi_surat/id/N2I1YTDKY",
+      "finalUrl": "https://temankerja.depok.go.id/verifikasi_surat/id/N2I1YTDKY",
+      "httpStatus": 200,
+      "pageTitle": "Request Rejected",
+      "status": "success",
+      "startedUtc": "2027-01-01T16:49:49.752Z",
+      "startedWib": "2027-01-01 23:49:49 WIB",
+      "finishedUtc": "2027-01-01T16:49:54.978Z",
+      "finishedWib": "2027-01-01 23:49:54 WIB",
+      "steps": [
+        {
+          "step": "open_url",
+          "atUtc": "2027-01-01T16:49:54.926Z",
+          "detail": "https://temankerja.depok.go.id/verifikasi_surat/id/N2I1YTDKY (HTTP 200)"
+        },
+        {
+          "step": "screenshot_captured",
+          "atUtc": "2027-01-01T16:49:54.974Z",
+          "detail": "fullPage"
+        }
+      ],
+      "summaryText": "The requested URL was rejected. Please consult with your administrator.\n\nYour support ID is: 8646526094771249628\n\n[Go Back]",
+      "attempts": 1
+    },
+    {
+      "id": "sp3-depok",
+      "label": "SP3 Verifikasi Surat Depok",
+      "type": "generic",
+      "targetUrl": "https://temankerja.depok.go.id/verifikasi_surat/id/YJQXMTQ5M",
+      "finalUrl": "https://temankerja.depok.go.id/verifikasi_surat/id/YJQXMTQ5M",
+      "httpStatus": 200,
+      "pageTitle": "Request Rejected",
+      "status": "success",
+      "startedUtc": "2027-01-01T16:49:54.983Z",
+      "startedWib": "2027-01-01 23:49:54 WIB",
+      "finishedUtc": "2027-01-01T16:50:00.228Z",
+      "finishedWib": "2027-01-01 23:50:00 WIB",
+      "steps": [
+        {
+          "step": "open_url",
+          "atUtc": "2027-01-01T16:50:00.170Z",
+          "detail": "https://temankerja.depok.go.id/verifikasi_surat/id/YJQXMTQ5M (HTTP 200)"
+        },
+        {
+          "step": "screenshot_captured",
+          "atUtc": "2027-01-01T16:50:00.224Z",
+          "detail": "fullPage"
+        }
+      ],
+      "summaryText": "The requested URL was rejected. Please consult with your administrator.\n\nYour support ID is: 9493719835689449753\n\n[Go Back]",
+      "attempts": 1
+    }
+  ],
+  "files": [
+    {
+      "name": "bidang-ad6z9f2/01_peta_awal.png",
+      "bytes": 457705,
+      "sha256": "528c7c3da587550bea30e6c1d9d9ff97b7e1e48e4743f73143e3ed3b6e08f6a7"
+    },
+    {
+      "name": "bidang-ad6z9f2/error_state.png",
+      "bytes": 301999,
+      "sha256": "bd3279db5e8d2e667bd3f1f65d0964167eb347ac46a77f851076879c4ac1b215"
+    },
+    {
+      "name": "bidang-ad6z9f2/manifest.json",
+      "bytes": 2275,
+      "sha256": "35659b00bc4246259d18077094dba55e23ae46094ea10166be31824e58c28e71"
+    },
+    {
+      "name": "bidang-ad6z9f2/SHA256SUMS.txt",
+      "bytes": 245,
+      "sha256": "33426aacf4b7592e0597b092e4fdcf64e288033459626137f0ce8cb6c18bbd34"
+    },
+    {
+      "name": "bidang-p580075/01_peta_awal.png",
+      "bytes": 462567,
+      "sha256": "9a3252bf1187314bff80be363d2ece24575e4bd8bc9284024b4877dda747c1de"
+    },
+    {
+      "name": "bidang-p580075/error_state.png",
+      "bytes": 302024,
+      "sha256": "ff6c3fd35296d853478249f21434d2ee8ee3c9c9484144c4da4b59933d5da359"
+    },
+    {
+      "name": "bidang-p580075/manifest.json",
+      "bytes": 2255,
+      "sha256": "10662dfb4b8a81c41817e1cc349e51cf5d87c3e328d2205bc7fd648e0b2fcf99"
+    },
+    {
+      "name": "bidang-p580075/SHA256SUMS.txt",
+      "bytes": 245,
+      "sha256": "030930c479933f62f0c7500dbcd05627d9cc3bb8a59554dff6172d66212a8095"
+    },
+    {
+      "name": "sp1-depok/manifest.json",
+      "bytes": 1688,
+      "sha256": "7e103cee56f73d3579716cc9c60e4d4d199f571c3823fac02294d4c1036a7f7d"
+    },
+    {
+      "name": "sp1-depok/page_text.txt",
+      "bytes": 472,
+      "sha256": "98eb5089db463875845312f546a1734d494ce086f4e88611a5aecddcf8a2e8db"
+    },
+    {
+      "name": "sp1-depok/screenshot.png",
+      "bytes": 15511,
+      "sha256": "f1ae92b3eb2bde18349dd3a0d22be92ce94b84ea8ce554a5823a71b4617142e9"
+    },
+    {
+      "name": "sp1-depok/SHA256SUMS.txt",
+      "bytes": 241,
+      "sha256": "26616718cdcb6be12cfe06a326afd51cda40d99649487391807423ee596f1a98"
+    },
+    {
+      "name": "sp2-depok/manifest.json",
+      "bytes": 1688,
+      "sha256": "a9339feb133957a319be894e3ef1091d712deb0339ae86d6a0e1dabee14dd0e8"
+    },
+    {
+      "name": "sp2-depok/page_text.txt",
+      "bytes": 472,
+      "sha256": "de07d247f69deffd1864e0339bdc6620d307b07961dde35a67f2d74278b5951b"
+    },
+    {
+      "name": "sp2-depok/screenshot.png",
+      "bytes": 15537,
+      "sha256": "88cffc224665f8388025ddbb5a49cdb8f61a47f3cdd6636c139e58d725781712"
+    },
+    {
+      "name": "sp2-depok/SHA256SUMS.txt",
+      "bytes": 241,
+      "sha256": "da9daaff3ea021bf8639266583178f74d55f8e7fa00fe1759975e20c221f4291"
+    },
+    {
+      "name": "sp3-depok/manifest.json",
+      "bytes": 1688,
+      "sha256": "7e7fcc74d8c6af6b25fb50eef960af886d5a0b1d1bf1d5d7f2228ae35f0a5941"
+    },
+    {
+      "name": "sp3-depok/page_text.txt",
+      "bytes": 472,
+      "sha256": "e13fa317918eb6b69329f6b87e5f09d8b7046ce542e006ab7f2702f190888870"
+    },
+    {
+      "name": "sp3-depok/screenshot.png",
+      "bytes": 15377,
+      "sha256": "ed25c9e86e5829a1cfb8900e9296021e687aaf1757690284557715646623d5a8"
+    },
+    {
+      "name": "sp3-depok/SHA256SUMS.txt",
+      "bytes": 241,
+      "sha256": "0b04ec2c2344d1a0a6457f2380e87ee54e36e98529600daa92c47959898700a3"
+    }
+  ]
+}
