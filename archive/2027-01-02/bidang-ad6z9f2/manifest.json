@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "2.1",
+  "dateWib": "2027-01-02",
+  "id": "bidang-ad6z9f2",
+  "label": "Bidang Tanah ad6z9f2",
+  "type": "bhumi",
+  "targetUrl": "https://bhumi.atrbpn.go.id/shortlink?id=ad6z9f2",
+  "finalUrl": "https://bhumi.atrbpn.go.id/peta?bbox=106.85842997292639%2C-6.368212746827609%2C106.86097270707268%2C-6.365781660305828&height=912&width=948&x=468&y=457&latitude=-6.366999870670114&longitude=106.8596852467461&recenter=1&recenter=1",
+  "status": "error",
+  "error": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for getByText('Rencana Tata Ruang', { exact: true }).first() to be visible\n",
+  "startedUtc": "2027-01-02T07:49:20.117Z",
+  "startedWib": "2027-01-02 14:49:20 WIB",
+  "finishedUtc": "2027-01-02T07:49:43.825Z",
+  "finishedWib": "2027-01-02 14:49:43 WIB",
+  "steps": [
+    {
+      "step": "open_url",
+      "atUtc": "2027-01-02T07:49:26.567Z",
+      "detail": "https://bhumi.atrbpn.go.id/peta?bbox=106.85842997292639%2C-6.368212746827609%2C106.86097270707268%2C-6.365781660305828&height=912&width=948&x=468&y=457&latitude=-6.366999870670114&longitude=106.8596852467461&recenter=1&recenter=1"
+    },
+    {
+      "step": "click_saya_setuju",
+      "atUtc": "2027-01-02T07:49:26.880Z",
+      "detail": ""
+    },
+    {
+      "step": "click_lewati",
+      "atUtc": "2027-01-02T07:49:26.982Z",
+      "detail": ""
+    },
+    {
+      "step": "screenshot_01_peta_awal",
+      "atUtc": "2027-01-02T07:49:28.568Z",
+      "detail": ""
+    },
+    {
+      "step": "click_layers",
+      "atUtc": "2027-01-02T07:49:28.634Z",
+      "detail": ""
+    }
+  ],
+  "attempts": 2,
+  "github": {
+    "repository": "adenan1808/bhumi-evidence-monitor",
+    "runId": "53268255898",
+    "runAttempt": "1",
+    "sha": "f1a89d89484a141fd01b119b81ae71718136bae8",
+    "workflow": "Daily Web Evidence Capture",
+    "runUrl": "https://github.com/adenan1808/bhumi-evidence-monitor/actions/runs/53268255898"
+  },
+  "ignoreHttpsErrors": false,
+  "files": [
+    {
+      "name": "01_peta_awal.png",
+      "bytes": 457705,
+      "sha256": "528c7c3da587550bea30e6c1d9d9ff97b7e1e48e4743f73143e3ed3b6e08f6a7"
+    },
+    {
+      "name": "error_state.png",
+      "bytes": 301999,
+      "sha256": "bd3279db5e8d2e667bd3f1f65d0964167eb347ac46a77f851076879c4ac1b215"
+    }
+  ]
+}
